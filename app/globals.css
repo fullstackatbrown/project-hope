@@ -2,25 +2,116 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #00164F;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+
+.site-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100vw;
+    padding-left: 84;
+    padding: 27 84 27 84;
+    letter-spacing: -0.02em;
+}
+
+.site-logo {
+    width: 58;
+    height: 58;
+}
+
+.nav-list {
+    display: flex;
+    gap: 80;
+    list-style: none;
+    font-size: 18;
+    font-weight: bold;
+}
+
+/* Home */
+
+.page-home .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+}
+
+.home-top-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 474;
+    background: linear-gradient(to bottom, #FFEFBC 0%, transparent 80%);
+    z-index: 3;
+}
+
+.home-section {
+    padding: 125 85 125 85;
+    width: 100%;
+}
+
+.home-section-1 {
+    height: 910;
+    background: #BBCEFF 50%;
+    letter-spacing: -0.02em;
+}
+
+.home-section-1-text {
+    position: relative;
+    margin-top: 100;
+    font-size: 24;
+    font-weight: bold;
+    z-index: 4;
+}
+
+.home-section-1-text h1 {
+    font-size: 80;
+    background-color: #FFEFBC;
+    width: fit-content;
+    padding: 15;
+    line-height: 1;
+}
+
+.home-section-1-text p {
+    margin-left: 20;
+    margin-top: 40;
+    line-height: 1.2;
+    width: 397;
+}
+
+.home-team-image img, .home-team-image-filter {
+    position: absolute;
+    right: 0;
+    top: 150;
+    width: 919;
+    height: 620;
+}
+
+.home-team-image img {
+    z-index: 1;
+}
+
+.home-team-image-filter {
+    background-color: rgba(187, 206, 255, 30%);
+    z-index: 2;
+}
+
+.home-section-2 {
 }
