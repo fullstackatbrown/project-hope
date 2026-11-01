@@ -25,9 +25,11 @@ body {
     justify-content: space-between;
     align-items: center;
     width: 100vw;
+    height: 105;
     padding-left: 84;
-    padding: 27 84 27 84;
+    padding: 27 84 20 84;
     letter-spacing: -0.02em;
+    background-color: #D9D9D9;
 }
 
 .site-logo {
@@ -45,20 +47,13 @@ body {
 
 /* Home */
 
-.page-home .site-header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 4;
-}
-
 .home-top-gradient {
     position: absolute;
-    top: 0;
+    top: 105;
     left: 0;
     width: 100%;
-    height: 474;
-    background: linear-gradient(to bottom, #FFEFBC 0%, transparent 80%);
+    height: 400;
+    background: linear-gradient(to bottom, rgba(255, 239, 188, 70%) 0%, transparent 50%);
     z-index: 3;
 }
 
@@ -69,13 +64,16 @@ body {
 
 .home-section-1 {
     height: 910;
-    background: #BBCEFF 50%;
     letter-spacing: -0.02em;
 }
 
 .home-section-1-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40;
     position: relative;
-    margin-top: 100;
+    top: 15;
     font-size: 24;
     font-weight: bold;
     z-index: 4;
@@ -91,9 +89,17 @@ body {
 
 .home-section-1-text p {
     margin-left: 20;
-    margin-top: 40;
     line-height: 1.2;
     width: 397;
+}
+
+.home-section-1-text button {
+    font-size: 20;
+    border-radius: 4;
+    color: white;
+    background-color: #E98661;
+    padding: 18 30 18 30;
+    margin-left: 18;
 }
 
 .home-team-image img, .home-team-image-filter {
