@@ -5,6 +5,8 @@ import Header from "@/components/Header";
 import teamImage from '../public/team-image-1.png'
 import siteLogo from '../public/site-logo.png'
 
+import { CALENDAR_EMBED_SRC } from './constants';
+
 const upcomingEvents = [
   { month: 'Sep', day: '30' },
   { month: 'Oct', day: '3' },
@@ -12,17 +14,6 @@ const upcomingEvents = [
   { month: 'Oct', day: '10' },
   { month: 'Oct', day: '14' },
   { month: 'Oct', day: '17' },
-];
-
-const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thur', 'Fri', 'Sat'];
-
-// October 2026 — Oct 1 falls on a Thursday; leading cells are late September.
-const calendarWeeks = [
-  [27, 28, 29, 30, 1, 2, 3],
-  [4, 5, 6, 7, 8, 9, 10],
-  [11, 12, 13, 14, 15, 16, 17],
-  [18, 19, 20, 21, 22, 23, 24],
-  [25, 26, 27, 28, 29, 30, 31],
 ];
 
 export default function Home() {
@@ -141,38 +132,10 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="home-calendar-grid-wrap">
-            <div className="cal-toolbar">
-              <button type="button" className="cal-today">Today</button>
-              <button type="button" className="cal-nav" aria-label="Previous month">&#8249;</button>
-              <button type="button" className="cal-nav" aria-label="Next month">&#8250;</button>
-              <span className="cal-month-label">October 2026</span>
-            </div>
-            <div className="cal-grid">
-              {weekdays.map((d) => (
-                <div className="cal-weekday" key={d}>{d}</div>
-              ))}
-              {calendarWeeks.map((week, wi) =>
-                week.map((day, di) => {
-                  const hasEvent = di === 3 || di === 6;
-                  const isToday = wi === 4 && di === 1;
-                  return (
-                    <div
-                      className={`cal-cell${isToday ? ' cal-cell-today' : ''}`}
-                      key={`${wi}-${di}`}
-                    >
-                      <span className="cal-cell-date">{day}</span>
-                      {hasEvent && (
-                        <span className="cal-cell-event">
-                          <span className="cal-cell-dot" />
-                          Event name
-                        </span>
-                      )}
-                    </div>
-                  );
-                })
-              )}
-            </div>
+          <div className="home-calendar-gcal relative w-full aspect-video">
+            <iframe src={CALENDAR_EMBED_SRC}
+                className="w-full h-full">
+            </iframe>
           </div>
         </div>
       </div>
