@@ -1,20 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from "@/components/Header";
+import Calendar from "@/components/Calendar";
 
 import teamImage from '../public/team-image-1.png'
 import siteLogo from '../public/site-logo.png'
 
-import { CALENDAR_EMBED_SRC } from './constants';
-
-const upcomingEvents = [
-  { month: 'Sep', day: '30' },
-  { month: 'Oct', day: '3' },
-  { month: 'Oct', day: '7' },
-  { month: 'Oct', day: '10' },
-  { month: 'Oct', day: '14' },
-  { month: 'Oct', day: '17' },
-];
 
 export default function Home() {
   return (
@@ -113,31 +104,7 @@ export default function Home() {
       </div>
       <div className="home-section home-calendar">
         <h2 className="home-calendar-heading">Events Calendar</h2>
-        <div className="home-calendar-row">
-          <div className="home-calendar-list">
-            {upcomingEvents.map((event, i) => (
-              <div className="cal-event" key={i}>
-                <div className="cal-date-box">
-                  <span className="cal-date-month">{event.month}</span>
-                  <span className="cal-date-day">{event.day}</span>
-                </div>
-                <div className="cal-event-info">
-                  <h3>Event name</h3>
-                  <p>
-                    Time, Location
-                    <br />
-                    Details
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="home-calendar-gcal relative w-full aspect-video">
-            <iframe src={CALENDAR_EMBED_SRC}
-                className="w-full h-full">
-            </iframe>
-          </div>
-        </div>
+        <Calendar/>
       </div>
       <footer className="home-footer">
         <div className="home-footer-brand">
