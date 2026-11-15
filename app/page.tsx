@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from "@/components/Header";
+import NewsletterSignup from '../components/NewsletterSignup';
 
 import teamImage from '../public/team-image-1.png'
 import siteLogo from '../public/site-logo.png'
@@ -102,21 +103,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="home-news-signup">
-              <h3 className="home-news-signup-heading">Sign up for our newsletter!</h3>
-              <label className="home-news-signup-label" htmlFor="newsletter-email">
-                Email address
-              </label>
-              <div className="home-news-input">
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  placeholder="you@university.edu"
-                />
-                <button type="submit" aria-label="Subscribe">&#8594;</button>
-              </div>
-              <p className="home-news-signup-note">Stay connected. Make a difference.</p>
-            </div>
+            <NewsletterSignup />
           </div>
         </div>
       </div>
