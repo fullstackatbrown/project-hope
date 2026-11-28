@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import { TeamDetailButton, TeamDetails } from './TeamDetails';
-import TeamFooter from './TeamFooter';
 import { leadership, teamGroups, type TeamEntry } from './team-content';
 import styles from './team.module.css';
 
@@ -59,7 +59,7 @@ export default function MeetOurTeamPage() {
           {hasDraftSummaries && <p className={styles.draftNote}>Team summaries are drafts for HOPE’s review.</p>}
         </TeamDetails>
       </main>
-      <TeamFooter />
+      <Footer />
     </div>
   );
 }

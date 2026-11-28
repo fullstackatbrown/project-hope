@@ -33,7 +33,7 @@ function extractMonthAndDay(start?: calendar_v3.Schema$EventDateTime): MonthDay 
 // Upcoming events (pulled from API) sidebar and embedded Google Calendar iframe
 export default async function Calendar() {
     let eventsSidebar = (
-        <div className="home-calendar-list">
+        <div className="home-section-calendar-list">
             <p>No upcoming events found.</p>
         </div>
     );
@@ -54,7 +54,7 @@ export default async function Calendar() {
         }
 
         eventsSidebar = (
-          <div className="home-calendar-list">
+          <div className="home-section-calendar-list">
             {events.map((event, i) => {
               const {month, day} = extractMonthAndDay(event.start);
 
@@ -100,9 +100,9 @@ export default async function Calendar() {
     }
 
     return (
-        <div className="home-calendar-row">
+        <div className="home-section-calendar-row">
           {eventsSidebar}
-          <div className="home-calendar-gcal relative w-full aspect-video">
+          <div className="home-section-calendar-gcal relative w-full aspect-video">
             <iframe src={CALENDAR_EMBED_SRC}
                 className="w-full h-full">
             </iframe>

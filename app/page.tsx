@@ -1,20 +1,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from "@/components/Header";
-import NewsletterSignup from '../components/NewsletterSignup';
+import Footer from "@/components/Footer";
+import NewsletterSignup from '@/components/NewsletterSignup';
 import Calendar from "@/components/Calendar";
 
 import teamImage from '../public/team-image-1.png'
-import siteLogo from '../public/site-logo.png'
 
 
 export default function Home() {
   return (
     <div className="page-home">
       <Header />
-      <div className="home-top-gradient"></div>
-      <div className="home-section home-section-1">
-        <div className="home-section-1-text">
+      <div className="home-top-gradient-1"></div>
+      <div className="home-top-gradient-2"></div>
+      <div className="home-bg-container"></div>
+      <div className="home-bg-filter"></div>
+      <div className="home-section home-section-top">
+        <div className="home-section-top-text">
           <h1>HOPE at Brown</h1>
           <p>Housing Opportunities for People Everywhere (HOPE) is a student-run organization at Brown University working to fight for housing justice in Providence and Rhode Island.</p>
           <Link href="/about" className="learn-more-btn">
@@ -30,10 +33,10 @@ export default function Home() {
           <div className="home-team-image-filter"></div>
         </div>
       </div>
-      <div className="home-section home-section-2">
+      <div className="home-section home-section-mission">
         <div className="home-mission">
           <div className="home-mission-col">
-            <h2 className="home-mission-heading">Our Mission</h2>
+            <h2 className="home-section-heading">Our Mission</h2>
           </div>
           <div className="home-mission-body">
             <p>
@@ -50,85 +53,50 @@ export default function Home() {
             </ul>
           </div>
         </div>
-        <div className="home-news">
-          <h2 className="home-news-heading">News &amp; Updates</h2>
-          <div className="home-news-row">
-            <div className="home-news-panel">
-              <div className="home-news-col">
-                <p className="home-news-eyebrow">Advocacy / Update</p>
-                <h3 className="home-news-title">Text</h3>
-                <p className="home-news-body">
-                  Texts about advocay events Texts about advocay eventsTexts about
-                  advocay eventsTexts about advocay events Texts about advocay events
-                  Texts about advocay eventsTexts about advocay events Texts about
-                  advocay events
-                </p>
-              </div>
-              <div className="home-news-col">
-                <p className="home-news-eyebrow">Club / Resource</p>
-                <h3 className="home-news-title">Text</h3>
-                <p className="home-news-body">
-                  Texts about advocay events Texts about advocay eventsTexts about
-                  advocay eventsTexts about advocay events Texts about advocay events
-                  Texts about advocay eventsTexts about advocay events Texts about
-                  advocay events
-                </p>
-              </div>
-              <div className="home-news-col">
-                <p className="home-news-eyebrow">Volunteering / Update</p>
-                <h3 className="home-news-title">Texts</h3>
-                <p className="home-news-body">
-                  Texts about advocay events Texts about advocay eventsTexts about
-                  advocay eventsTexts about advocay events Texts about advocay events
-                  Texts about advocay eventsTexts about advocay events Texts about
-                  advocay events
-                </p>
-              </div>
+      </div>
+      <div className="home-section home-section-news">
+        <h2 className="home-section-news-heading home-section-heading">News &amp; Updates</h2>
+        <div className="home-section-news-row">
+          <div className="home-section-news-panel">
+            <div className="home-section-news-col">
+              <p className="home-section-news-eyebrow">Advocacy / Update</p>
+              <h3 className="home-section-news-title">Text</h3>
+              <p className="home-section-news-body">
+                Texts about advocay events Texts about advocay eventsTexts about
+                advocay eventsTexts about advocay events Texts about advocay events
+                Texts about advocay eventsTexts about advocay events Texts about
+                advocay events
+              </p>
             </div>
-            <NewsletterSignup />
+            <div className="home-section-news-col">
+              <p className="home-section-news-eyebrow">Club / Resource</p>
+              <h3 className="home-section-news-title">Text</h3>
+              <p className="home-section-news-body">
+                Texts about advocay events Texts about advocay eventsTexts about
+                advocay eventsTexts about advocay events Texts about advocay events
+                Texts about advocay eventsTexts about advocay events Texts about
+                advocay events
+              </p>
+            </div>
+            <div className="home-section-news-col">
+              <p className="home-section-news-eyebrow">Volunteering / Update</p>
+              <h3 className="home-section-news-title">Texts</h3>
+              <p className="home-section-news-body">
+                Texts about advocay events Texts about advocay eventsTexts about
+                advocay eventsTexts about advocay events Texts about advocay events
+                Texts about advocay eventsTexts about advocay events Texts about
+                advocay events
+              </p>
+            </div>
           </div>
+          <NewsletterSignup />
         </div>
       </div>
-      <div className="home-section home-calendar">
-        <h2 className="home-calendar-heading">Events Calendar</h2>
+      <div className="home-section home-section-calendar">
+        <h2 className="home-section-calendar-heading home-section-heading">Events Calendar</h2>
         <Calendar/>
       </div>
-      <footer className="home-footer">
-        <div className="home-footer-brand">
-          <div className="home-footer-logo">
-            <Image src={siteLogo} alt="HOPE Logo" />
-          </div>
-          <span className="home-footer-brand-name">HOPE at Brown</span>
-        </div>
-        <div className="home-footer-contact">
-          <p>
-            <svg className="home-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-            Exampleemail@gmail.com
-          </p>
-          <p>
-            <svg className="home-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" />
-              <circle cx="12" cy="9" r="2.5" />
-            </svg>
-            Providence, RI 02912
-          </p>
-          <p>
-            <svg className="home-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L19 16l-2 3a2 2 0 0 1-2 .5A16 16 0 0 1 4.5 8 2 2 0 0 1 5 4Z" />
-            </svg>
-            491-XXX-XXXX
-          </p>
-        </div>
-        <nav className="home-footer-links">
-          <Link href="/news">NEWS</Link>
-          <Link href="/join">Get Involved</Link>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Our Instagram</a>
-          <Link href="/contact">Contact Us</Link>
-        </nav>
-      </footer>
+      <Footer/>
     </div>
   );
 }

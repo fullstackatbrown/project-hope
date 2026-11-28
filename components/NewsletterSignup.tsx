@@ -26,12 +26,12 @@ export default function NewsletterSignup() {
   }
 
   return (
-    <form className="home-news-signup" onSubmit={handleSubmit}>
-      <h3 className="home-news-signup-heading">Sign up for our newsletter!</h3>
-      <label className="home-news-signup-label" htmlFor="newsletter-email">
+    <form className="home-section-news-signup" onSubmit={handleSubmit}>
+      <h3 className="home-section-news-signup-heading">Sign up for our newsletter!</h3>
+      <label className="home-section-news-signup-label" htmlFor="newsletter-email">
         Email address
       </label>
-      <div className="home-news-input">
+      <div className="home-section-news-input">
         <input
           id="newsletter-email"
           name="email"
@@ -43,7 +43,7 @@ export default function NewsletterSignup() {
           &#8594;
         </button>
       </div>
-      <p className="home-news-signup-note" aria-live="polite">
+      <p className="home-section-news-signup-note" aria-live="polite">
         {status === 'success'
           ? "Thanks for subscribing!"
           : status === 'error'
