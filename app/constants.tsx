@@ -9,3 +9,24 @@ export const CALENDAR_ICS_SRC = "https://calendar.google.com/calendar/ical/9c0f6
 
 // Number of upcoming events to display
 export const NUM_UPCOMING_EVENTS = 6;
+
+// How far the events calendar can be paged back and forward from the current month
+export const CALENDAR_MONTHS_BACK = 3;
+export const CALENDAR_MONTHS_AHEAD = 12;
+
+// HOPE is in Providence, so event dates and times are always shown in Eastern time
+export const CALENDAR_TIME_ZONE = "America/New_York";
+
+// Contact details shown in the footer (placeholders from the design)
+export const CONTACT_EMAIL = "Exampleemail@gmail.com";
+export const CONTACT_LOCATION = "Providence, RI 02912";
+export const CONTACT_PHONE = "491-XXX-XXXX";
+
+// Links still needed from HOPE. While one is empty, its button shows but can't be clicked.
+// For a Google Form, JOIN_FORM_URL is the full link ending in /viewform, not a forms.gle short link.
+export const JOIN_FORM_URL = "";
+export const FUND_INFO_URL = "";
+export const DONATE_URL = "";
+export const INSTAGRAM_URL = "";
+export const YOUTUBE_URL = "";
+export const SLACK_URL = "";

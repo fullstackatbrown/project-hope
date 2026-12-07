@@ -1,0 +1,241 @@
+.leaders {
+  padding: 27px var(--page-inset) 115px;
+}
+
+.leaders > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 91px 56px;
+  margin-top: 50px;
+  list-style: none;
+}
+
+/* The name tag overlaps the right side of the portrait */
+.leader {
+  --tag-color: var(--tan);
+  display: grid;
+  grid-template-columns: 207px 58px minmax(0, 1fr);
+}
+
+.leader:nth-child(6n + 3),
+.leader:nth-child(6n + 4) {
+  --tag-color: var(--light-yellow);
+}
+
+.leader:nth-child(6n + 5),
+.leader:nth-child(6n + 6) {
+  --tag-color: var(--light-blue);
+}
+
+.portrait {
+  position: relative;
+  grid-area: 1 / 1 / 2 / 3;
+  height: 400px;
+  background: var(--placeholder);
+}
+
+.portrait img,
+.teamPhoto img {
+  object-fit: cover;
+}
+
+.leaderInfo {
+  position: relative;
+  grid-area: 1 / 2 / 2 / 4;
+  padding-top: 24px;
+}
+
+.leaderInfo h2 {
+  width: fit-content;
+  min-width: min(379px, 100%);
+  padding: 6px 12px;
+  background: var(--tag-color);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 48px;
+}
+
+.leaderText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 379px;
+  padding: 20px 0 0 82px;
+  line-height: 22px;
+}
+
+.leaderText h3 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 33px;
+}
+
+.leaderText a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--mid-blue);
+  text-decoration: underline;
+}
+
+.team {
+  --section-color: var(--background);
+  --heading-color: var(--light-blue-50);
+  display: grid;
+  grid-template-columns: minmax(0, 815fr) minmax(0, 625fr);
+  min-height: 760px;
+  padding-block: 80px 76px;
+  background: var(--section-color);
+}
+
+.team[data-group="in-the-community"] {
+  --heading-color: var(--light-yellow-50);
+}
+
+/* Every other team has a tinted background with its text on the left */
+.team:nth-of-type(odd) {
+  --section-color: var(--light-blue-50);
+  --heading-color: var(--background);
+  grid-template-columns: minmax(0, 625fr) minmax(0, 815fr);
+}
+
+.team[data-group="in-the-community"]:nth-of-type(odd) {
+  --section-color: var(--light-yellow-50);
+}
+
+.teamText {
+  grid-area: 1 / 2;
+  max-width: 521px;
+  padding: 0 0 0 60px;
+}
+
+.team:nth-of-type(odd) .teamText {
+  grid-column: 1;
+  width: calc(100% - var(--gutter));
+  margin-left: auto;
+  padding: 0 60px 0 0;
+}
+
+.teamText h2 {
+  padding-block: 10px;
+}
+
+.teamText h2 > span {
+  padding: 4.4px 15px;
+  background: var(--heading-color);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Keep the text above the next line's background when a heading wraps */
+.teamText h2 > span > span {
+  position: relative;
+}
+
+.teamText p {
+  margin-top: 20px;
+}
+
+.teamFigure {
+  grid-area: 1 / 1;
+}
+
+.team:nth-of-type(odd) .teamFigure {
+  grid-column: 2;
+}
+
+.teamPhoto {
+  position: relative;
+  height: 540px;
+  background: var(--placeholder);
+}
+
+.teamFigure figcaption {
+  width: fit-content;
+  margin: 20px 0 0 auto;
+  padding-left: 20px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.team:nth-of-type(odd) figcaption {
+  margin-left: 0;
+  padding: 0 20px 0 0;
+}
+
+/* Continue the last team's background behind the footer */
+.footer {
+  background: var(--light-yellow-50);
+}
+
+@media (max-width: 80rem) {
+  .leaders > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 60px;
+  }
+}
+
+@media (max-width: 64rem) {
+  .team,
+  .team:nth-of-type(odd) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+    min-height: 0;
+    padding-block: 56px;
+  }
+
+  .teamText,
+  .team:nth-of-type(odd) .teamText {
+    grid-area: 1 / 1;
+    width: auto;
+    max-width: 46rem;
+    margin: 0;
+    padding: 0 var(--gutter);
+  }
+
+  .teamFigure,
+  .team:nth-of-type(odd) .teamFigure {
+    grid-area: 2 / 1;
+  }
+
+  .teamPhoto {
+    height: auto;
+    aspect-ratio: 815 / 540;
+  }
+
+  .teamFigure figcaption,
+  .team:nth-of-type(odd) figcaption {
+    margin-left: 0;
+    padding-inline: var(--gutter);
+  }
+}
+
+@media (max-width: 40rem) {
+  .leader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait {
+    grid-area: auto;
+    width: 220px;
+    height: 300px;
+  }
+
+  .leaderInfo {
+    grid-area: auto;
+    margin-top: -36px;
+    padding-top: 0;
+  }
+
+  .leaderInfo h2 {
+    min-width: 0;
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+
+  .leaderText {
+    padding-left: 0;
+  }
+}

@@ -1,0 +1,191 @@
+.main {
+  padding: 27px var(--page-inset) 160px;
+}
+
+.controls {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown > button {
+  gap: 10px;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.filter,
+.filter > button {
+  width: 212px;
+}
+
+.filter > button {
+  justify-content: flex-start;
+}
+
+.dropdown > button img {
+  flex: 0 0 auto;
+}
+
+.menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 120px;
+  width: 100%;
+  padding: 5px 0;
+  border: 1.5px solid var(--dark-blue);
+  background: var(--background);
+  box-shadow: 0 2px 4px rgb(0 22 79 / 25%);
+  list-style: none;
+}
+
+.menu button {
+  width: 100%;
+  padding: 5px 10px;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  line-height: 1.375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: var(--light-blue-50);
+}
+
+.menu button[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  width: 502px;
+  height: 45px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1.5px solid var(--dark-blue);
+  background: var(--light-blue-50);
+}
+
+.search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.search input:focus-visible {
+  outline: none;
+}
+
+.search:focus-within {
+  outline: 2px solid var(--mid-blue);
+  outline-offset: 3px;
+}
+
+.search input::placeholder {
+  color: var(--dark-blue);
+  opacity: 1;
+}
+
+.count {
+  margin: 8px 3px 15px 0;
+  color: #a2a2a2;
+  text-align: right;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 398px;
+  padding: 30px 25px 14px;
+  background: var(--light-blue-50);
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  line-height: 1.375rem;
+}
+
+.card[data-category="Partner Organizations"] {
+  background: rgb(236 168 109 / 50%);
+}
+
+.card[data-category="Legal Resources"] {
+  background: rgb(237 90 36 / 50%);
+}
+
+.category {
+  font-weight: 700;
+}
+
+.card h2 {
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.29;
+}
+
+.card h2 a {
+  text-decoration: underline;
+}
+
+.card h2 a:hover {
+  color: var(--mid-blue);
+}
+
+.empty {
+  padding: 48px 24px;
+  border: 1.5px solid var(--light-blue);
+  text-align: center;
+}
+
+.loadMore {
+  display: flex;
+  width: min(398px, 100%);
+  margin: 20px auto 0;
+}
+
+@media (max-width: 68rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 44rem) {
+  .main {
+    padding-bottom: 80px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    min-height: 0;
+    padding-bottom: 30px;
+  }
+}

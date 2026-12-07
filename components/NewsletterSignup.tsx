@@ -1,6 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
+
+import arrowIcon from '../public/icons/newsletter-arrow.svg'
 
 export default function NewsletterSignup() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -26,29 +29,24 @@ export default function NewsletterSignup() {
   }
 
   return (
-    <form className="home-section-news-signup" onSubmit={handleSubmit}>
-      <h3 className="home-section-news-signup-heading">Sign up for our newsletter!</h3>
-      <label className="home-section-news-signup-label" htmlFor="newsletter-email">
-        Email address
-      </label>
-      <div className="home-section-news-input">
+    <form id="newsletter" className="home-newsletter" onSubmit={handleSubmit}>
+      <h3>Sign up for <br />our newsletter!</h3>
+      <div className="home-newsletter-input">
         <input
-          id="newsletter-email"
           name="email"
           type="email"
-          placeholder="you@university.edu"
+          aria-label="Email address"
+          placeholder="Email address"
+          autoComplete="email"
           required
         />
         <button type="submit" aria-label="Subscribe" disabled={status === 'sending'}>
-          &#8594;
+          <Image src={arrowIcon} alt="" />
         </button>
       </div>
-      <p className="home-section-news-signup-note" aria-live="polite">
-        {status === 'success'
-          ? "Thanks for subscribing!"
-          : status === 'error'
-          ? 'Something went wrong. Please try again.'
-          : 'Stay connected. Make a difference.'}
+      <p className="home-newsletter-status body-text" aria-live="polite">
+        {status === 'success' && 'Thanks for subscribing!'}
+        {status === 'error' && 'Something went wrong. Please try again.'}
       </p>
     </form>
   );
