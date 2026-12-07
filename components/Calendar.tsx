@@ -1,12 +1,14 @@
 import { google, calendar_v3 } from 'googleapis';
 import {
   CALENDAR_EMBED_SRC,
+  CALENDAR_HIDDEN_EVENTS,
   CALENDAR_ID,
   CALENDAR_MONTHS_AHEAD,
   CALENDAR_MONTHS_BACK,
   CALENDAR_TIME_ZONE,
   NUM_UPCOMING_EVENTS,
 } from '@/app/constants';
+import ButtonLink from './ButtonLink';
 import CalendarMonth, { type CalendarEvent } from './CalendarMonth';
 import { addMonths, toDateKey } from './calendar-dates';
 
@@ -34,8 +36,13 @@ function toCalendarEvent(event: calendar_v3.Schema$Event): CalendarEvent | null 
     title: event.summary ?? 'Untitled event',
     url: event.htmlLink ?? '',
     location: event.location ?? '',
-    // Google descriptions can contain HTML
-    details: (event.description ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').trim(),
+    // Google descriptions can contain HTML. Links are left out, since HOPE's are to
+    // internal documents and Zoom rooms.
+    details: (event.description ?? '')
+      .replace(/<a\b[^>]*>[\s\S]*?<\/a>|https?:\/\/[^\s<]+/gi, ' ')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .trim(),
   };
 
   if (start?.dateTime) {
@@ -75,6 +82,7 @@ async function fetchEvents(firstMonth: string, lastMonth: string) {
       orderBy: 'startTime',
     });
     return (response.data.items ?? [])
+      .filter((event) => !CALENDAR_HIDDEN_EVENTS.test(event.summary ?? ''))
       .map(toCalendarEvent)
       .filter((event) => event !== null);
   } catch (error) {
@@ -84,7 +92,8 @@ async function fetchEvents(firstMonth: string, lastMonth: string) {
 }
 
 // Upcoming events sidebar and month grid, both filled from the Google Calendar API.
-// If the API is unavailable, the grid falls back to the Google Calendar embed.
+// If the API is unavailable, the grid is replaced by a link to Google Calendar. Its
+// embed isn't used because it would show the events hidden from this site.
 export default async function Calendar() {
   const now = new Date();
   const today = toDateKey(now);
@@ -99,7 +108,7 @@ export default async function Calendar() {
   return (
     <div className="cal-layout">
       <ul className="cal-upcoming" aria-label="Upcoming events">
-        {upcoming.length === 0 && <li className="body-text">No upcoming events found.</li>}
+        {events && upcoming.length === 0 && <li className="body-text">No upcoming events found.</li>}
         {upcoming.map((event) => {
           const date = new Date(`${event.firstDay}T00:00:00Z`);
           return (
@@ -129,7 +138,10 @@ export default async function Calendar() {
           lastMonth={lastMonth}
         />
       ) : (
-        <iframe className="cal-embed" src={CALENDAR_EMBED_SRC} title="HOPE events calendar" />
+        <div className="cal-unavailable">
+          <p className="body-text">Our calendar can’t be loaded right now.</p>
+          <ButtonLink href={CALENDAR_EMBED_SRC}>Open it in Google Calendar</ButtonLink>
+        </div>
       )}
     </div>
   );

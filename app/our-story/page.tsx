@@ -5,10 +5,11 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ButtonLink from '@/components/ButtonLink';
 import VideoCarousel from './VideoCarousel';
-import { heraldArticles, heraldIntro, videoIntro } from './story-content';
+import { heraldArticles, heraldIntro, housingStats, videoIntro } from './story-content';
 import styles from './story.module.css';
 import bakeSaleImage from '../../public/story-bake-sale.png'
 import foxPointImage from '../../public/story-fox-point.png'
+import gatheringImage from '../../public/story-gathering.jpg'
 import marchImage from '../../public/story-march.png'
 import rallyImage from '../../public/story-rally.png'
 
@@ -76,10 +77,23 @@ export default function OurStoryPage() {
           </div>
         </div>
 
+        <section className={styles.stats}>
+          <h2 className="section-heading highlight-heading">Housing in Rhode Island</h2>
+          <p className="lead-text">We have more people in need of housing than affordable housing units in the state.</p>
+          <ul>
+            {housingStats.map(({ figure, text }) => (
+              <li key={figure}>
+                <strong>{figure}</strong>
+                <p className="body-text">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className={styles.herald}>
           <div className={styles.heraldPhotos}>
             <Image src={marchImage} alt="Students marching behind a large painted protest banner" sizes="(max-width: 68rem) 90vw, 502px" />
-            <div className={styles.photoPlaceholder} />
+            <Image src={gatheringImage} alt="HOPE members sharing food around a picnic table" sizes="(max-width: 68rem) 90vw, 502px" />
           </div>
           <div>
             <h2 className="section-heading highlight-heading">HOPE in Brown Daily Herald</h2>

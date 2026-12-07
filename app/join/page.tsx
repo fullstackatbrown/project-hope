@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 
 const socialLinks = [
   { name: 'Instagram', handle: '@hopeatbrown', url: INSTAGRAM_URL, icon: instagramIcon },
-  { name: 'YouTube', handle: '@hopeatbrown', url: YOUTUBE_URL, icon: youtubeIcon },
-  { name: 'Slack', handle: '@hopeatbrown', url: SLACK_URL, icon: slackIcon },
+  { name: 'YouTube', handle: '@RIHomelessAdvocacyProject', url: YOUTUBE_URL, icon: youtubeIcon },
+  { name: 'Slack', handle: 'Join our Slack', url: SLACK_URL, icon: slackIcon },
 ];
 
 // Google Forms only allows itself to be framed with this parameter

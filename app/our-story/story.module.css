@@ -112,6 +112,39 @@
   font-weight: 700;
 }
 
+/* Housing statistics */
+
+.stats {
+  padding: 40px var(--page-inset) 0;
+}
+
+.stats > p {
+  margin-top: 20px;
+}
+
+.stats ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 24px;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.stats li {
+  padding: 28px 24px;
+  background: var(--light-yellow-50);
+}
+
+.stats strong {
+  font-size: 2.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.stats li p {
+  margin-top: 12px;
+}
+
 /* Brown Daily Herald coverage */
 
 .herald {
@@ -133,9 +166,9 @@
   aspect-ratio: 502 / 667;
 }
 
-.photoPlaceholder {
+.heraldPhotos img:last-child {
   aspect-ratio: 502 / 540;
-  background: var(--placeholder);
+  object-fit: cover;
 }
 
 .heraldIntro {
@@ -308,7 +341,7 @@ a.articleLink:hover {
     gap: 20px;
   }
 
-  .photoPlaceholder {
+  .heraldPhotos img:last-child {
     aspect-ratio: 502 / 667;
   }
 
