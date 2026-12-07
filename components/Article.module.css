@@ -1,0 +1,78 @@
+.main {
+  padding: 90px var(--gutter) 200px;
+}
+
+.main > article {
+  max-width: 1024px;
+  margin-inline: auto;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.heading p,
+.heading time {
+  font-size: clamp(1.25rem, 2.153vw, 1.9375rem);
+  letter-spacing: -0.02em;
+  line-height: 1.29;
+}
+
+.heading p {
+  padding-left: 9px;
+}
+
+.heading time {
+  align-self: flex-end;
+  margin-top: -43px;
+}
+
+.photo {
+  position: relative;
+  max-width: 814px;
+  aspect-ratio: 814 / 540;
+  margin: 100px auto 0;
+  background: var(--placeholder);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.body {
+  display: grid;
+  gap: 32px;
+  max-width: 801px;
+  margin: 90px auto 0;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 32px;
+}
+
+/* Long titles and narrow screens need the date on its own line */
+@media (max-width: 64rem) {
+  .main {
+    padding-block: 40px 100px;
+  }
+
+  .heading {
+    gap: 16px;
+  }
+
+  .heading p {
+    padding-left: 0;
+  }
+
+  .heading time {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+
+  .photo,
+  .body {
+    margin-top: 40px;
+  }
+}
