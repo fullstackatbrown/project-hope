@@ -1,0 +1,360 @@
+/* Hero: two cards over a faded crowd photo */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 146px var(--page-inset) 242px;
+}
+
+.hero h1 {
+  margin-left: 30px;
+}
+
+.heroCrowd,
+.heroYellow,
+.heroBlue {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.heroCrowd {
+  top: -190px;
+  bottom: 0;
+  background: url('/crowd.png') 0 100% / 200% 100% no-repeat;
+  opacity: 0.32;
+  mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent);
+}
+
+.heroYellow {
+  bottom: 15px;
+  background: linear-gradient(to bottom, rgba(255, 239, 188, 0.38) calc(100% - 189px), rgba(255, 255, 255, 0));
+}
+
+.heroBlue {
+  height: 610px;
+  background: linear-gradient(to top, rgba(187, 206, 255, 0), #bbceff 80%);
+}
+
+.card {
+  background: var(--light-yellow-50);
+  box-shadow: 0 5px 20px rgb(0 22 79 / 25%);
+}
+
+.cardText {
+  padding: 60px 40px;
+}
+
+.cardText > * + * {
+  margin-top: 20px;
+}
+
+.cardText > p + p {
+  margin-top: 22px;
+}
+
+.cardText ul {
+  display: grid;
+  gap: 22px;
+  padding-left: 27px;
+  list-style: disc;
+}
+
+.action {
+  display: grid;
+  grid-template-columns: 710px minmax(0, 1fr);
+  margin-top: 30px;
+}
+
+/* Sizes are percentages so that the overlapping photos scale together */
+.photos {
+  position: relative;
+  aspect-ratio: 522 / 454;
+}
+
+.photos img {
+  position: absolute;
+  width: 45%;
+  object-fit: cover;
+}
+
+.photos img:first-child {
+  top: 7.9%;
+  left: 1.4%;
+  aspect-ratio: 234.8 / 256.9;
+  rotate: -7.85deg;
+}
+
+.photos img:last-child {
+  top: 33.1%;
+  left: 40.4%;
+  aspect-ratio: 234.8 / 254.1;
+  rotate: 21.54deg;
+}
+
+.principlesRow {
+  display: grid;
+  grid-template-columns: 457px 710px;
+  justify-content: space-between;
+  align-items: start;
+  margin-top: 126px;
+}
+
+.principlesRow figure img {
+  width: 100%;
+}
+
+.principlesRow figcaption {
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+/* Brown Daily Herald coverage */
+
+.herald {
+  display: grid;
+  grid-template-columns: 502px minmax(0, 675px);
+  gap: 75px;
+  padding: 165px calc(var(--page-inset) - 20px) 124px;
+}
+
+.heraldPhotos {
+  display: grid;
+  align-content: start;
+  gap: 55px;
+}
+
+/* The source file is squashed, and looks right at this shape */
+.heraldPhotos img {
+  width: 100%;
+  aspect-ratio: 502 / 667;
+}
+
+.photoPlaceholder {
+  aspect-ratio: 502 / 540;
+  background: var(--placeholder);
+}
+
+.heraldIntro {
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+.articles {
+  margin-top: 28px;
+  list-style: none;
+}
+
+.articles li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 48px;
+  padding: 0 20px 20px 30px;
+}
+
+/* Timeline: a line down the left with a dot at each article */
+.articles li::before {
+  position: absolute;
+  top: 10px;
+  bottom: -10px;
+  left: -2px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--dark-blue);
+  content: '';
+}
+
+.articles li:last-child::before {
+  bottom: 20px;
+}
+
+.articles li::after {
+  position: absolute;
+  top: 2px;
+  left: -9px;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--background);
+  border-radius: 50%;
+  background: var(--dark-blue);
+  content: '';
+}
+
+.articles time,
+.videoInfo time {
+  align-self: center;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.articles p,
+.videoInfo p {
+  grid-column: 1 / -1;
+}
+
+.articleLink {
+  justify-self: start;
+  font-weight: 700;
+  line-height: 22px;
+  text-decoration: underline;
+}
+
+a.articleLink:hover {
+  color: var(--mid-blue);
+}
+
+/* Videos. The background continues behind the footer. */
+
+.videoBackground {
+  background: var(--light-yellow-50);
+}
+
+.videoSection {
+  padding: 90px var(--page-inset) 124px;
+}
+
+.videoSection > .carousel {
+  margin-top: 58px;
+}
+
+.videoSection > p {
+  margin-top: 20px;
+}
+
+.carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 209fr) minmax(0, 735fr) minmax(0, 209fr);
+  column-gap: 40px;
+}
+
+.carousel > button {
+  display: grid;
+  place-items: center;
+  background: rgb(217 217 217 / 46%);
+  cursor: pointer;
+}
+
+.carousel > button:hover {
+  background: rgb(217 217 217 / 80%);
+}
+
+.next img {
+  rotate: 180deg;
+}
+
+.video {
+  aspect-ratio: 735 / 442;
+  background: var(--placeholder);
+  box-shadow: 0 5px 20px rgb(0 22 79 / 25%);
+}
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.videoInfo {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  margin-top: 29px;
+}
+
+@media (max-width: 80rem) {
+  .hero {
+    padding-bottom: 160px;
+  }
+
+  .hero h1 {
+    margin-left: 0;
+  }
+
+  .heroCrowd {
+    background-size: cover;
+  }
+
+  .action,
+  .principlesRow,
+  .herald {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photos {
+    width: min(522px, 86%);
+    margin: -30px auto 20px;
+  }
+
+  .principlesRow {
+    gap: 48px;
+    margin-top: 64px;
+  }
+
+  .principlesRow figure {
+    max-width: 640px;
+  }
+
+  .herald {
+    gap: 48px;
+    padding: 80px var(--gutter);
+  }
+
+  .heraldPhotos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .photoPlaceholder {
+    aspect-ratio: 502 / 667;
+  }
+
+  .articles {
+    margin-left: 8px;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    padding-top: 170px;
+  }
+
+  .cardText {
+    padding: 32px 24px;
+  }
+
+  .articles li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+  }
+
+  .videoSection {
+    padding-block: 64px;
+  }
+
+  /* Arrows move below the video */
+  .carousel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .video,
+  .videoInfo {
+    grid-column: 1 / -1;
+  }
+
+  .video {
+    order: -1;
+  }
+
+  .carousel > button {
+    padding-block: 8px;
+  }
+
+  .videoInfo {
+    margin-top: 8px;
+  }
+}
