@@ -23,8 +23,8 @@ function LeaderCard({ leader }: { leader: Leader }) {
         <h2>{leader.name}</h2>
         <div className={styles.leaderText}>
           <h3>{leader.position}</h3>
-          <p>{leader.bio}</p>
-          <a href={`mailto:${leader.email}`}>{leader.email}</a>
+          {leader.bio && <p>{leader.bio}</p>}
+          {leader.email && <a href={`mailto:${leader.email}`}>{leader.email}</a>}
         </div>
       </div>
     </li>
@@ -32,8 +32,6 @@ function LeaderCard({ leader }: { leader: Leader }) {
 }
 
 function TeamSection({ team }: { team: TeamWithGroup }) {
-  const members = team.members ?? Array.from({ length: 8 }, () => 'Name');
-
   return (
     <section id={team.id} className={styles.team} data-group={team.groupId}>
       <div className={styles.teamText}>
@@ -42,11 +40,11 @@ function TeamSection({ team }: { team: TeamWithGroup }) {
       </div>
       <figure className={styles.teamFigure}>
         <div className={styles.teamPhoto}>
-          {team.photo && <Image src={team.photo} alt="" fill sizes="(max-width: 64rem) 100vw, 57vw" />}
+          {team.photo && <Image src={team.photo} alt={team.photoAlt ?? ''} fill sizes="(max-width: 64rem) 100vw, 57vw" />}
         </div>
         <figcaption>
-          Team Members (from left to right):<br />
-          {members.join(', ')}
+          Team {team.leads.length === 1 ? 'Lead' : 'Leads'}:<br />
+          {team.leads.join(', ')}
         </figcaption>
       </figure>
     </section>

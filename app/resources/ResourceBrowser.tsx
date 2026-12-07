@@ -70,6 +70,12 @@ function Dropdown<Option extends string>({ label, icon, options, selected, onSel
   );
 }
 
+// '2026-03-14' becomes '03/14/2026'
+function formatDate(date: string) {
+  const [year, month, day] = date.split('-');
+  return `${month}/${day}/${year}`;
+}
+
 function ResourceCard({ resource }: { resource: Resource }) {
   return (
     <li className={styles.card} data-category={resource.category}>
@@ -82,7 +88,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
             <Link href={`/resources/${resource.slug}`}>{resource.title}</Link>
           )}
         </h2>
-        {resource.releaseDate && <time>{resource.releaseDate}</time>}
+        {resource.releaseDate && <time dateTime={resource.releaseDate}>{formatDate(resource.releaseDate)}</time>}
       </div>
       <div>
         {resource.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
