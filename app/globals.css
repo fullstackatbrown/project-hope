@@ -31,7 +31,7 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    position: absolute;
+    position: relative;
     z-index: 10;
     width: 100vw;
     height: 120px;
@@ -40,6 +40,11 @@ body {
     letter-spacing: -0.02em;
     background: linear-gradient(to bottom, rgba(187, 206, 255, 0.5) 60%, rgba(187, 206, 255, 0.425) 68%,
         rgba(187, 206, 255, 0.3) 75%, rgba(187, 206, 255, 0.1) 83%, transparent 90%);
+}
+
+/* Only the home page floats the header over its hero image */
+.page-home .site-header {
+    position: absolute;
 }
 
 .site-logo {
