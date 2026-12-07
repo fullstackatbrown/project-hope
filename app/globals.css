@@ -76,6 +76,45 @@ body {
     height: 50px;
 }
 
+/* The full-size header needs about 1200px of width */
+@media (max-width: 75rem) {
+    .site-header {
+        gap: 20px;
+        padding-left: clamp(20px, 5vw, 60px);
+        padding-right: clamp(20px, 5vw, 60px);
+    }
+
+    .site-logo {
+        flex-shrink: 0;
+    }
+
+    .nav-list {
+        gap: clamp(16px, 3vw, 36px);
+        font-size: 16px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 48rem) {
+    .site-header {
+        flex-direction: column;
+        gap: 0;
+        height: auto;
+        padding-top: 12px;
+        padding-bottom: 36px;
+    }
+
+    .site-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        gap: 4px 16px;
+    }
+}
+
 /* Home */
 
 .home-top-gradient-1 {
