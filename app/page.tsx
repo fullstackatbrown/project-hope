@@ -69,6 +69,31 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="home-work">
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Our Work</h2>
+          <ul className="home-panels" data-reveal="stagger">
+            {missionTopics.map(({ title, teamId }) => {
+              const team = teams.find(({ id }) => id === teamId);
+
+              return (
+                <li className="home-panel" key={teamId}>
+                  <div className="home-panel-photo">
+                    {team?.photo && <Image src={team.photo} alt="" fill sizes="(max-width: 64rem) 90vw, 700px" />}
+                  </div>
+                  <span className="home-panel-icon" aria-hidden="true" />
+                  <h3>
+                    <Link href={`/meet-our-team/leadership#${teamId}`}>{title}</Link>
+                  </h3>
+                  <div className="home-panel-text">
+                    <p className="body-text">{team?.description}</p>
+                    <span className="arrow-link" aria-hidden="true">Learn more</span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
         <section className="home-news" id="news">
           <h2 className="section-heading highlight-heading" data-reveal="wipe">News &amp; Updates</h2>
           <div className="home-news-row">

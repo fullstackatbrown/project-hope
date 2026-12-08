@@ -456,6 +456,256 @@ button:disabled {
   padding: 0 50px 27px 5px;
 }
 
+/* Home: our work. The hovered panel widens and shows its photo. */
+
+.home-work {
+  margin-top: 141px;
+  padding: clamp(60px, 7vw, 100px) var(--page-inset);
+  background: var(--dark-blue);
+}
+
+.home-panels {
+  display: flex;
+  height: 540px;
+  margin-top: 44px;
+  list-style: none;
+}
+
+.home-panel {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--light-blue);
+  color: var(--dark-blue);
+  transition: flex-grow 600ms var(--ease), color 300ms var(--ease);
+}
+
+.home-panel + .home-panel {
+  border-left: 1px solid rgb(0 22 79 / 18%);
+}
+
+.home-panel-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  /* Nested roofs, for a team without a photo */
+  background:
+    repeating-linear-gradient(30deg, transparent 0 26px, rgb(187 206 255 / 22%) 26px 29px) 100% 0 / 50% 100% no-repeat,
+    repeating-linear-gradient(-30deg, transparent 0 26px, rgb(187 206 255 / 22%) 26px 29px) 0 0 / 50% 100% no-repeat,
+    var(--mid-blue);
+  opacity: 0;
+  transition: opacity 500ms var(--ease);
+}
+
+.home-panel-photo img {
+  object-fit: cover;
+  scale: 1.12;
+  transition: scale 900ms var(--ease-out);
+}
+
+/* Darkens the photo so the white text stays readable */
+.home-panel-photo::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 70% at 0 0, rgb(0 22 79 / 85%) 15%, transparent 70%),
+    linear-gradient(to top, rgb(22 46 118 / 97%) 12%, rgb(22 46 118 / 78%) 45%, transparent 85%);
+  content: '';
+}
+
+/* A plus sign that turns into a cross when the panel opens */
+.home-panel-icon {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background:
+    linear-gradient(#fff, #fff) center / 14px 2.5px no-repeat,
+    linear-gradient(#fff, #fff) center / 2.5px 14px no-repeat,
+    var(--mid-blue);
+  transition: rotate 600ms var(--ease);
+}
+
+/* Fixed widths, so that text doesn't rewrap while a panel changes size */
+.home-panel h3 {
+  position: absolute;
+  top: 84px;
+  left: 30px;
+  width: 190px;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.875rem;
+}
+
+/* Make the whole panel clickable */
+.home-panel h3 a::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+}
+
+.home-panel h3 a:focus-visible {
+  outline-color: var(--light-yellow);
+}
+
+.home-panel-text {
+  position: absolute;
+  bottom: 34px;
+  left: 30px;
+  width: min(31rem, 40vw);
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 200ms var(--ease), translate 500ms var(--ease);
+}
+
+.home-panel-text p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 16px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+/* A text link with an arrow that moves on when its panel is hovered */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.arrow-link::after {
+  width: 18px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 42%, 72% 42%, 48% 10%, 60% 0, 100% 50%, 60% 100%, 48% 90%, 72% 58%, 0 58%);
+  transition: translate 400ms var(--ease-out);
+  content: '';
+}
+
+.home-panel:is(:hover, :focus-within) .arrow-link::after {
+  translate: 8px 0;
+}
+
+@media (min-width: 64.01rem) {
+  /* The link is inside the heading, so stretch it from there to the panel's edges */
+  .home-panel h3 a::after {
+    inset: -84px -100vw -100vh -30px;
+  }
+
+  /* The first panel is open until another one is hovered or focused */
+  .home-panel:is(:hover, :focus-within),
+  .home-panels:not(:has(.home-panel:is(:hover, :focus-within))) .home-panel:first-child {
+    flex-grow: 2.7;
+    color: #ffffff;
+  }
+
+  .home-panel:is(:hover, :focus-within) .home-panel-photo,
+  .home-panels:not(:has(.home-panel:is(:hover, :focus-within))) .home-panel:first-child .home-panel-photo {
+    opacity: 1;
+  }
+
+  .home-panel:is(:hover, :focus-within) .home-panel-photo img,
+  .home-panels:not(:has(.home-panel:is(:hover, :focus-within))) .home-panel:first-child .home-panel-photo img {
+    scale: 1;
+  }
+
+  .home-panel:is(:hover, :focus-within) .home-panel-icon,
+  .home-panels:not(:has(.home-panel:is(:hover, :focus-within))) .home-panel:first-child .home-panel-icon {
+    rotate: 135deg;
+  }
+
+  .home-panel:is(:hover, :focus-within) .home-panel-text,
+  .home-panels:not(:has(.home-panel:is(:hover, :focus-within))) .home-panel:first-child .home-panel-text {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 220ms, 160ms;
+    transition-duration: 450ms, 600ms;
+  }
+}
+
+/* Wide touch screens can't hover, so every panel stays open */
+@media (min-width: 64.01rem) and (hover: none) {
+  .home-panels .home-panel {
+    flex-grow: 1 !important;
+    color: #ffffff;
+  }
+
+  .home-panels .home-panel-photo,
+  .home-panels .home-panel-text {
+    opacity: 1;
+  }
+
+  .home-panels .home-panel-text {
+    right: 24px;
+    width: auto;
+    translate: none;
+  }
+
+  .home-panels .home-panel-icon {
+    display: none;
+  }
+
+  .home-panels .home-panel h3 {
+    top: 30px;
+  }
+}
+
+/* Narrower screens stack the panels, all open */
+@media (max-width: 64rem) {
+  .home-panels {
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+  }
+
+  .home-panel {
+    display: grid;
+    align-content: end;
+    flex: none;
+    min-height: 400px;
+    padding: 90px 24px 28px;
+    color: #ffffff;
+  }
+
+  .home-panel + .home-panel {
+    border: 0;
+  }
+
+  .home-panel-photo,
+  .home-panel-text {
+    opacity: 1;
+  }
+
+  .home-panel-photo img {
+    scale: 1;
+  }
+
+  .home-panel-icon {
+    display: none;
+  }
+
+  .home-panel h3,
+  .home-panel-text {
+    position: static;
+    width: auto;
+    max-width: 36rem;
+    translate: none;
+  }
+
+  .home-panel h3 {
+    margin-bottom: 12px;
+  }
+}
+
 .home-support {
   margin-top: 141px;
   padding-block: 38px 34px;
@@ -893,6 +1143,7 @@ button:disabled {
   }
 
   .home-news,
+  .home-work,
   .home-support {
     margin-top: 90px;
   }
