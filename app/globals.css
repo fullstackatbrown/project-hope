@@ -1023,6 +1023,15 @@ button:disabled {
   background: var(--light-yellow-50);
 }
 
+/* Days still to come are tinted yellow */
+.cal-grid td.cal-cell-future {
+  background: var(--light-yellow-50);
+}
+
+.cal-grid td.cal-cell-future:hover {
+  background: var(--light-yellow);
+}
+
 .cal-grid td.cal-cell-today {
   background: var(--light-blue);
 }

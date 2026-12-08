@@ -79,7 +79,7 @@ export default function CalendarMonth({ events, initialToday, firstMonth, lastMo
               {week.map((day) => (
                 <td
                   key={day}
-                  className={day === today ? 'cal-cell-today' : undefined}
+                  className={day === today ? 'cal-cell-today' : day > today ? 'cal-cell-future' : undefined}
                   aria-current={day === today ? 'date' : undefined}
                 >
                   <span className="cal-cell-date">{Number(day.slice(8))}</span>
