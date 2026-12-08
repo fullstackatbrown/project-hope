@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import RevealObserver from "@/components/RevealObserver";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Latin characters only (including Spanish accents), which keeps the file under 60 KB
+const onest = localFont({
+  src: "./onest-latin.woff2",
+  weight: "100 900",
+  variable: "--font-onest",
 });
 
 export const metadata: Metadata = {
@@ -21,10 +19,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${onest.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}
+        <RevealObserver />
       </body>
     </html>
   );

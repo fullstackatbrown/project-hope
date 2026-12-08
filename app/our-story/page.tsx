@@ -15,8 +15,9 @@ export const metadata: Metadata = {
   description: 'How HOPE at Brown began, the principles behind our work, and our coverage in the Brown Daily Herald.',
 };
 
-function Photo({ photo, sizes }: { photo?: StoryPhoto; sizes: string }) {
-  return photo && <Image src={photo.image} alt={photo.alt} sizes={sizes} />;
+// reveal is the entrance animation, for photos further down the page
+function Photo({ photo, sizes, reveal }: { photo?: StoryPhoto; sizes: string; reveal?: string }) {
+  return photo && <Image src={photo.image} alt={photo.alt} sizes={sizes} data-reveal={reveal} />;
 }
 
 export default async function OurStoryPage() {
@@ -47,11 +48,11 @@ export default async function OurStoryPage() {
           </section>
 
           <div className={styles.principlesRow}>
-            <figure>
+            <figure data-reveal="rise">
               <Photo photo={story.principlesPhoto} sizes="(max-width: 68rem) 90vw, 457px" />
               {story.principlesCaption && <figcaption className="body-text">{story.principlesCaption}</figcaption>}
             </figure>
-            <section className={styles.card}>
+            <section className={styles.card} data-reveal="rise">
               <div className={styles.cardText}>
                 <h2 className="section-heading">Our Principles</h2>
                 <ul className="body-text">
@@ -66,9 +67,9 @@ export default async function OurStoryPage() {
         </div>
 
         <section className={styles.stats}>
-          <h2 className="section-heading highlight-heading">Housing in Rhode Island</h2>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Housing in Rhode Island</h2>
           <p className="lead-text">{story.statsIntro}</p>
-          <ul>
+          <ul data-reveal="stagger">
             {story.stats.map(({ figure, text }, index) => (
               <li key={index}>
                 <strong>{figure}</strong>
@@ -80,11 +81,11 @@ export default async function OurStoryPage() {
 
         <section className={styles.herald}>
           <div className={styles.heraldPhotos}>
-            <Photo photo={story.heraldPhoto1} sizes="(max-width: 68rem) 90vw, 502px" />
-            <Photo photo={story.heraldPhoto2} sizes="(max-width: 68rem) 90vw, 502px" />
+            <Photo photo={story.heraldPhoto1} sizes="(max-width: 68rem) 90vw, 502px" reveal="roof" />
+            <Photo photo={story.heraldPhoto2} sizes="(max-width: 68rem) 90vw, 502px" reveal="roof" />
           </div>
           <div>
-            <h2 className="section-heading highlight-heading">HOPE in Brown Daily Herald</h2>
+            <h2 className="section-heading highlight-heading" data-reveal="wipe">HOPE in Brown Daily Herald</h2>
             <p className={`lead-text ${styles.heraldIntro}`}>{story.heraldIntro}</p>
             <ol className={styles.articles}>
               {story.articles.map((article, index) => (

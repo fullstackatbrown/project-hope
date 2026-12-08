@@ -24,7 +24,7 @@
 .heroCrowd {
   top: -190px;
   bottom: 0;
-  background: url('/crowd.png') 0 100% / 200% 100% no-repeat;
+  background: url('/crowd.webp') 0 100% / 200% 100% no-repeat;
   opacity: 0.32;
   mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent);
 }
@@ -79,6 +79,14 @@
   position: absolute;
   width: 45%;
   object-fit: cover;
+  transition: rotate 600ms var(--ease-out), scale 600ms var(--ease-out), box-shadow 600ms var(--ease-out);
+}
+
+.photos img:hover {
+  z-index: 1;
+  box-shadow: 0 12px 32px rgb(0 22 79 / 35%);
+  rotate: 0deg !important;
+  scale: 1.12;
 }
 
 .photos img:first-child {
@@ -239,6 +247,48 @@ a.articleLink:hover {
   color: var(--mid-blue);
 }
 
+/* The two photos are dealt out when the page loads. The timeline draws down to a
+   point 30% above the bottom of the screen as the page scrolls. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .photos img {
+    animation: deal 1000ms var(--ease-out) backwards;
+  }
+
+  .photos img:last-child {
+    animation-delay: 120ms;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    .articles li::before {
+      transform-origin: 50% 0;
+      animation: draw-line linear both;
+      animation-timeline: view(block 0% 30%);
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    .articles li::after {
+      animation: pop linear both;
+      animation-timeline: view(block 0% 30%);
+      animation-range: entry-crossing -100% entry-crossing 100%;
+    }
+  }
+}
+
+@keyframes deal {
+  from {
+    rotate: 0deg;
+    transform: translate(-30%, 12%);
+  }
+}
+
+@keyframes draw-line {
+  from { transform: scaleY(0); }
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+}
+
 /* Videos. The background continues behind the footer. */
 
 .videoBackground {
@@ -268,6 +318,19 @@ a.articleLink:hover {
   place-items: center;
   background: rgb(217 217 217 / 46%);
   cursor: pointer;
+  transition: background-color 300ms var(--ease);
+}
+
+.carousel > button img {
+  transition: translate 400ms var(--ease-out);
+}
+
+.carousel > button:is(:hover, :focus-visible) img {
+  translate: -8px 0;
+}
+
+.carousel > .next:is(:hover, :focus-visible) img {
+  translate: 8px 0;
 }
 
 .carousel > button:hover {

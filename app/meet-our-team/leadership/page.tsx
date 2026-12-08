@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 function LeaderCard({ leader }: { leader: Leader }) {
   return (
-    <li className={styles.leader}>
+    <li className={styles.leader} data-reveal="rise">
       <div className={styles.portrait}>
         {leader.photo && <Image src={leader.photo} alt="" fill sizes="265px" />}
       </div>
@@ -33,12 +33,12 @@ function LeaderCard({ leader }: { leader: Leader }) {
 function TeamSection({ team, groupId }: { team: TeamEntry; groupId: TeamGroup['id'] }) {
   return (
     <section id={team.id} className={styles.team} data-group={groupId}>
-      <div className={styles.teamText}>
+      <div className={styles.teamText} data-reveal="rise">
         <h2 className="section-heading"><span><span>{team.title} Team</span></span></h2>
         <p className="body-text">{team.description}</p>
       </div>
       <figure className={styles.teamFigure}>
-        <div className={styles.teamPhoto}>
+        <div className={styles.teamPhoto} data-reveal="roof">
           {team.photo && <Image src={team.photo} alt={team.photoAlt ?? ''} fill sizes="(max-width: 64rem) 100vw, 57vw" />}
         </div>
         {team.leads.length > 0 && (

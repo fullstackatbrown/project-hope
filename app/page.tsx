@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from "@/components/Header";
@@ -17,6 +18,7 @@ export const revalidate = 3600;
 export default async function Home() {
   const [home, news, { teamGroups }] = await Promise.all([getHomeContent(), getNews(), getTeamContent()]);
   const missionTopics = teamGroups.flatMap(({ teams }) => teams).filter(({ homeTopic }) => homeTopic);
+  const missionWords = home.mission.split(' ');
 
   return (
     <>
@@ -39,10 +41,15 @@ export default async function Home() {
         </section>
 
         <section className="home-mission">
-          <h2 className="section-heading highlight-heading">Our Mission</h2>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Our Mission</h2>
           <div>
-            <p className="lead-text">{home.mission}</p>
-            <div className="home-topics">
+            {/* One <span> per word, so that CSS can darken them in turn as the page scrolls */}
+            <p className="lead-text home-mission-text" style={{ '--words': missionWords.length } as CSSProperties}>
+              {missionWords.map((word, index) => (
+                <span key={index} style={{ '--i': index } as CSSProperties}>{word} </span>
+              ))}
+            </p>
+            <div className="home-topics" data-reveal="stagger">
               {missionTopics.map(({ id, homeTopic, description }) => (
                 <details className="home-topic" key={id}>
                   <summary className="lead-text">
@@ -56,10 +63,31 @@ export default async function Home() {
           </div>
         </section>
 
+        <section className="home-work">
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Our Work</h2>
+          <ul className="home-panels" data-reveal="stagger">
+            {missionTopics.map(({ id, homeTopic, description, photo }) => (
+              <li className="home-panel" key={id}>
+                <div className="home-panel-photo">
+                  {photo && <Image src={photo} alt="" fill sizes="(max-width: 64rem) 90vw, 700px" />}
+                </div>
+                <span className="home-panel-icon" aria-hidden="true" />
+                <h3>
+                  <Link href={`/meet-our-team/leadership#${id}`}>{homeTopic}</Link>
+                </h3>
+                <div className="home-panel-text">
+                  <p className="body-text">{description}</p>
+                  <span className="arrow-link" aria-hidden="true">Learn more</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="home-news" id="news">
-          <h2 className="section-heading highlight-heading">News &amp; Updates</h2>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">News &amp; Updates</h2>
           <div className="home-news-row">
-            <ul className="home-news-cards">
+            <ul className="home-news-cards" data-reveal="stagger">
               {news.length === 0 && <li className="body-text">No news yet. Check back soon!</li>}
               {news.slice(0, 3).map((item) => (
                 <li className="home-news-card" key={item.slug}>
@@ -75,15 +103,15 @@ export default async function Home() {
         </section>
 
         <section className="home-support">
-          <h2 className="section-heading highlight-heading">Need Support?</h2>
-          <div>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Need Support?</h2>
+          <div data-reveal="rise">
             <p className="lead-text">{home.supportText}</p>
             <ButtonLink href="/resources" className="button button-filled">Find Resources Here</ButtonLink>
           </div>
         </section>
 
         <section className="home-calendar" id="events">
-          <h2 className="section-heading highlight-heading">Events Calendar</h2>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Events Calendar</h2>
           <Calendar />
         </section>
       </main>

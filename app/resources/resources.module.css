@@ -54,6 +54,7 @@
   line-height: 1.375rem;
   text-align: left;
   cursor: pointer;
+  transition: background-color 200ms var(--ease);
 }
 
 .menu button:hover {
@@ -111,6 +112,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -120,6 +122,50 @@
   font-size: 1.125rem;
   letter-spacing: -0.02em;
   line-height: 1.375rem;
+}
+
+/* Cards rise in, including when a filter or “Load More” adds them */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: card-in 700ms var(--ease-out) backwards;
+    transition: translate 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+  }
+
+  .card:nth-child(3n + 2) {
+    animation-delay: 60ms;
+  }
+
+  .card:nth-child(3n) {
+    animation-delay: 120ms;
+  }
+}
+
+@keyframes card-in {
+  from { transform: translateY(36px); }
+}
+
+/* On hover the card lifts and a line draws along its bottom edge */
+.card::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: var(--dark-blue);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 500ms var(--ease);
+  content: '';
+}
+
+.card:is(:hover, :focus-within) {
+  box-shadow: 0 14px 30px rgb(0 22 79 / 16%);
+  translate: 0 -6px;
+}
+
+.card:is(:hover, :focus-within)::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
 }
 
 .card[data-category="Partner Organizations"] {

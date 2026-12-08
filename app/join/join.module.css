@@ -72,6 +72,15 @@
   line-height: 1.375rem;
 }
 
+.socialLink img {
+  transition: rotate 500ms var(--ease-out), scale 500ms var(--ease-out);
+}
+
+a.socialLink:is(:hover, :focus-visible) img {
+  rotate: -8deg;
+  scale: 1.12;
+}
+
 a.socialLink:hover {
   text-decoration: underline;
 }
