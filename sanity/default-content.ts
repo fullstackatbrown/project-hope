@@ -46,7 +46,7 @@ export const defaultHome: HomeContent = {
     'Visit our resources page to find services and organizations available here in Rhode Island.',
 };
 
-// The form, fund and donation links are still needed from HOPE
+// The form, fund and donation links are added in Sanity
 export const defaultJoin: JoinContent = {
   formText:
     'Interested in our work and want to get involved? Fill out the contact form and one of our board members will reach out to you!',
@@ -54,14 +54,12 @@ export const defaultJoin: JoinContent = {
     'Join events and meet with our members to learn more about what we do and our current opportunities to get involved.',
   mailingListText: 'Join our mailing list to stay up to date!',
   donateText:
-    'Donate to our [enter fund name] fund. This fund is used to support the RI community with housing, grocery, and other needs.',
+    'Donate to our Empowerment Fund. This fund is used to support the RI community with housing, grocery, and other needs.',
 };
 
-// The email and phone number are placeholders from the design
 export const defaultSiteSettings: SiteSettings = {
-  email: 'Exampleemail@gmail.com',
+  email: 'hope@brown.edu',
   location: 'Providence, RI 02912',
-  phone: '491-XXX-XXXX',
   instagramUrl: 'https://www.instagram.com/hopeatbrown/',
   // The channel of HOPE's partner RIHAP, featured on Our Story. YouTube has no @hopeatbrown.
   youtubeUrl: 'https://www.youtube.com/@RIHomelessAdvocacyProject',
