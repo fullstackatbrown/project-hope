@@ -422,40 +422,6 @@ button:disabled {
   margin-top: 7px;
 }
 
-.home-topics {
-  margin-top: 76px;
-  border-top: 3px solid var(--light-blue);
-}
-
-.home-topic {
-  border-bottom: 3px solid var(--light-blue);
-}
-
-.home-topic summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 27px 10px 27px 5px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.home-topic summary::-webkit-details-marker {
-  display: none;
-}
-
-.home-topic summary img {
-  transition: transform 150ms;
-}
-
-.home-topic[open] summary img {
-  transform: rotate(180deg);
-}
-
-.home-topic p {
-  padding: 0 50px 27px 5px;
-}
-
 /* Home: our work. The hovered panel widens and shows its photo. */
 
 .home-work {
@@ -791,8 +757,10 @@ button:disabled {
   line-height: 22px;
 }
 
+/* Level across the row, however long each summary is */
 .home-news-card a {
   align-self: flex-end;
+  margin-top: auto;
 }
 
 .home-news-card a:hover {
@@ -857,24 +825,34 @@ button:disabled {
   margin-top: 16px;
 }
 
-/* Home: events calendar */
+/* Home: events calendar. The month sits beside the heading and the upcoming events. */
 
 .home-calendar {
+  display: grid;
+  grid-template:
+    "heading month" auto
+    "upcoming month" 1fr
+    / 417px minmax(0, 1fr);
+  align-items: start;
   padding: 140px var(--page-inset) 126px;
   scroll-margin-top: -100px;
 }
 
-.cal-layout {
-  display: grid;
-  grid-template-columns: 398px minmax(0, 1fr);
-  margin-top: 42px;
+.home-calendar > .highlight-heading {
+  grid-area: heading;
+}
+
+.cal-month,
+.cal-unavailable {
+  grid-area: month;
 }
 
 .cal-upcoming {
+  grid-area: upcoming;
   display: flex;
   flex-direction: column;
   gap: 34px;
-  padding: 101px 30px 0 0;
+  padding: 42px 30px 0 0;
   list-style: none;
 }
 
@@ -1137,18 +1115,13 @@ button:disabled {
   }
 
   .home-mission,
-  .home-support,
-  .cal-layout {
+  .home-support {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 28px;
   }
 
   .home-mission {
     padding-top: 60px;
-  }
-
-  .home-topics {
-    margin-top: 40px;
   }
 
   .home-news,
@@ -1175,12 +1148,22 @@ button:disabled {
   }
 
   .home-calendar {
+    grid-template:
+      "heading"
+      "month"
+      "upcoming"
+      / minmax(0, 1fr);
+    row-gap: 28px;
     padding-block: 90px 60px;
     scroll-margin-top: -50px;
   }
 
+  .cal-month,
+  .cal-unavailable {
+    margin-top: 14px;
+  }
+
   .cal-upcoming {
-    order: 2;
     padding: 12px 0 0;
   }
 }

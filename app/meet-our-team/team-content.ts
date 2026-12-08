@@ -23,7 +23,7 @@ export type TeamEntry = {
   photoAlt?: string;
   // The team's coordinators and leads, listed under the photo
   leads: readonly string[];
-  // Lists the team under Our Mission on the home page, using this name
+  // Lists the team under Our Work on the home page, using this name
   homeTopic?: string;
 };
 
