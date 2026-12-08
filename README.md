@@ -20,7 +20,7 @@ Open [http://localhost:3000](http://localhost:3000). The site works without any 
 2. Pick what to change on the left:
    - **News**: articles. The home page shows the three newest; older ones keep their page, but nothing links to it.
    - **Home page**: introduction, main photo, mission and "Need Support?" text
-   - **Meet Our Team page**: leaders, teams, photos, and which teams are listed under Our Mission on the home page
+   - **Meet Our Team page**: leaders, teams, photos, and which teams are listed under Our Work on the home page
    - **Our Story page**: text, photos, statistics, Brown Daily Herald articles and videos
    - **Resources page**: the resource cards
    - **Join Us page**: text, plus the contact form, fund and donation links

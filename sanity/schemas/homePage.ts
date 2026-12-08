@@ -27,7 +27,7 @@ export const homePage = defineType({
       name: 'mission',
       title: 'Our Mission',
       description:
-        'The topics listed under this come from the Meet Our Team page. To add or remove one, open a team there and change its “Home page topic”.',
+        'The teams in the Our Work section below this come from the Meet Our Team page. To add or remove one, open a team there and change its “Home page topic”.',
       type: 'text',
       rows: 6,
       validation: (rule) => rule.required(),

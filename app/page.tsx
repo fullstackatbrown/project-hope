@@ -9,15 +9,13 @@ import Calendar from "@/components/Calendar";
 import { getHomeContent, getNews, getTeamContent } from '@/sanity/content';
 import { formatDate } from './format-date';
 
-import chevronIcon from '../public/icons/chevron.svg'
-
 // Rebuild regularly so new calendar events show up without a deploy. Pages that load
 // content from Sanity already do this more often, so this is for when it isn't set up.
 export const revalidate = 3600;
 
 export default async function Home() {
   const [home, news, { teamGroups }] = await Promise.all([getHomeContent(), getNews(), getTeamContent()]);
-  const missionTopics = teamGroups.flatMap(({ teams }) => teams).filter(({ homeTopic }) => homeTopic);
+  const workTopics = teamGroups.flatMap(({ teams }) => teams).filter(({ homeTopic }) => homeTopic);
   const missionWords = home.mission.split(' ');
 
   return (
@@ -42,31 +40,18 @@ export default async function Home() {
 
         <section className="home-mission">
           <h2 className="section-heading highlight-heading" data-reveal="wipe">Our Mission</h2>
-          <div>
-            {/* One <span> per word, so that CSS can darken them in turn as the page scrolls */}
-            <p className="lead-text home-mission-text" style={{ '--words': missionWords.length } as CSSProperties}>
-              {missionWords.map((word, index) => (
-                <span key={index} style={{ '--i': index } as CSSProperties}>{word} </span>
-              ))}
-            </p>
-            <div className="home-topics" data-reveal="stagger">
-              {missionTopics.map(({ id, homeTopic, description }) => (
-                <details className="home-topic" key={id}>
-                  <summary className="lead-text">
-                    {homeTopic}
-                    <Image src={chevronIcon} alt="" />
-                  </summary>
-                  <p className="body-text">{description}</p>
-                </details>
-              ))}
-            </div>
-          </div>
+          {/* One <span> per word, so that CSS can darken them in turn as the page scrolls */}
+          <p className="lead-text home-mission-text" style={{ '--words': missionWords.length } as CSSProperties}>
+            {missionWords.map((word, index) => (
+              <span key={index} style={{ '--i': index } as CSSProperties}>{word} </span>
+            ))}
+          </p>
         </section>
 
         <section className="home-work">
           <h2 className="section-heading highlight-heading" data-reveal="wipe">Our Work</h2>
           <ul className="home-panels" data-reveal="stagger">
-            {missionTopics.map(({ id, homeTopic, description, photo }) => (
+            {workTopics.map(({ id, homeTopic, description, photo }) => (
               <li className="home-panel" key={id}>
                 <div className="home-panel-photo">
                   {photo && <Image src={photo} alt="" fill sizes="(max-width: 64rem) 90vw, 700px" />}

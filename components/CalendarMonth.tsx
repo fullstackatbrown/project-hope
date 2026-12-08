@@ -42,7 +42,7 @@ export default function CalendarMonth({ events, initialToday, firstMonth, lastMo
   });
 
   return (
-    <div>
+    <div className="cal-month">
       <div className="cal-toolbar">
         <button type="button" className="cal-today" onClick={() => setSelectedMonth(null)}>
           Today

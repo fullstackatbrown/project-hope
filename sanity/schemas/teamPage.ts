@@ -75,7 +75,7 @@ const team = defineArrayMember({
       name: 'homeTopic',
       title: 'Home page topic (optional)',
       description:
-        'Fill this in to list the team under Our Mission on the home page, using this name and the full description above. Leave it empty to keep the team off the home page.',
+        'Fill this in to list the team under Our Work on the home page, using this name and the full description above. Leave it empty to keep the team off the home page.',
       type: 'string',
     }),
   ],

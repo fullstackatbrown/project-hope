@@ -92,6 +92,7 @@ async function fetchEvents(firstMonth: string, lastMonth: string) {
 }
 
 // Upcoming events sidebar and month grid, both filled from the Google Calendar API.
+// They have no wrapper, so that .home-calendar can place them around its heading.
 // If the API is unavailable, the grid is replaced by a link to Google Calendar. Its
 // embed isn't used because it would show the events hidden from this site.
 export default async function Calendar() {
@@ -106,7 +107,7 @@ export default async function Calendar() {
     .slice(0, NUM_UPCOMING_EVENTS);
 
   return (
-    <div className="cal-layout">
+    <>
       <ul className="cal-upcoming" data-reveal="stagger" aria-label="Upcoming events">
         {events && upcoming.length === 0 && <li className="body-text">No upcoming events found.</li>}
         {upcoming.map((event) => {
@@ -143,6 +144,6 @@ export default async function Calendar() {
           <ButtonLink href={CALENDAR_EMBED_SRC}>Open it in Google Calendar</ButtonLink>
         </div>
       )}
-    </div>
+    </>
   );
 }
