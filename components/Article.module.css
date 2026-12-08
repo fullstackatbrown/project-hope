@@ -29,16 +29,14 @@
   margin-top: -43px;
 }
 
+/* Shown whole, because news photos are often flyers */
 .photo {
-  position: relative;
-  max-width: 814px;
-  aspect-ratio: 814 / 540;
+  display: block;
+  width: auto;
+  max-width: min(100%, 814px);
+  height: auto;
+  max-height: 720px;
   margin: 100px auto 0;
-  background: var(--placeholder);
-}
-
-.photo img {
-  object-fit: cover;
 }
 
 .body {

@@ -117,16 +117,18 @@ async function seed() {
     if (!existing.has(id)) documents.push({ _id: id, _type: id, ...(await getPage()) });
   }
 
-  // Sample news is only for a brand new project, so that it doesn't come back once deleted
+  // Starting news is only for a brand new project, so that it doesn't come back once deleted
   if (existing.size === 0) {
-    for (const { slug, title, summary, body } of defaultNews) {
+    for (const { slug, title, date, summary, body, photo, photoAlt } of defaultNews) {
       documents.push({
         _id: slug,
         _type: 'news',
         slug: { _type: 'slug', current: slug },
         title,
+        date,
         summary,
         body: body.join('\n\n'),
+        photo: await uploadPhoto(photo, photoAlt),
       });
     }
   }

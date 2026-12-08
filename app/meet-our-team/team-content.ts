@@ -3,6 +3,8 @@ import type { StaticImageData } from 'next/image';
 import jessePhoto from '../../public/leader-jesse-mathis.jpg'
 import remiPhoto from '../../public/leader-remi-takahashi.jpg'
 import advocacyPhoto from '../../public/team-advocacy.jpg'
+import cityMealSitesPhoto from '../../public/team-city-meal-sites.jpg'
+import communicationsPhoto from '../../public/team-communications.jpg'
 import financePhoto from '../../public/team-finance.jpg'
 import outreachPhoto from '../../public/team-outreach.jpg'
 import suppliesPhoto from '../../public/team-supplies.jpg'
@@ -56,7 +58,7 @@ const leaders: readonly Leader[] = [
   { name: 'Dayoung Yu', position: 'Leadership Coordinator, Outreach' },
   { name: 'Kavita Doobay', position: 'Leadership Coordinator, Outreach' },
   { name: 'Tenzin Nelung', position: 'Leadership Coordinator, Finance', email: 'tenzin_nelung@brown.edu' },
-  { name: 'Jesse Mathis', position: 'Leadership Coordinator, Advocacy', photo: jessePhoto },
+  { name: 'Jesse Mathis', position: 'Leadership Coordinator, Advocacy', email: 'david_mathis@brown.edu', photo: jessePhoto },
   { name: 'Remi Takahashi', position: 'Leadership Coordinator, Advocacy', photo: remiPhoto },
   { name: 'Bennett Lacerte', position: 'Leadership Coordinator, VDG' },
 ];
@@ -95,6 +97,8 @@ const teamGroups: readonly TeamGroup[] = [
         summary: 'Shares updates about HOPE’s work.',
         description:
           'Communications helps share what HOPE’s teams are working on and how students can get involved.',
+        photo: communicationsPhoto,
+        photoAlt: 'A person with a megaphone, seen from behind, at a rally with large painted cutouts of people',
         leads: ['Xinrui Huang'],
       },
     ],
@@ -120,6 +124,8 @@ const teamGroups: readonly TeamGroup[] = [
         summary: 'Prepares and distributes food at meal sites in Providence.',
         description:
           'City Meal Sites volunteers prepare and distribute food at community meal sites, including Mathewson Street Church. The team partners with local restaurants and food insecurity organizations to address food insecurity in Providence, and builds trust with community members along the way.',
+        photo: cityMealSitesPhoto,
+        photoAlt: 'City Meal Sites flyer with a large bowl of soup',
         leads: ['Petros Engelhardt', 'Virginia He'],
       },
       {

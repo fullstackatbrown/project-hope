@@ -25,9 +25,15 @@ export default function Article({ category, title, date, body, photo, photoAlt =
             <h1 className="page-title">{title}</h1>
             {date && <time>{date}</time>}
           </header>
-          <div className={styles.photo} data-reveal="roof">
-            {photo && <Image src={photo} alt={photoAlt} fill sizes="(max-width: 64rem) 100vw, 814px" />}
-          </div>
+          {photo && (
+            <Image
+              src={photo}
+              alt={photoAlt}
+              className={styles.photo}
+              sizes="(max-width: 64rem) 100vw, 814px"
+              data-reveal="roof"
+            />
+          )}
           <div className={styles.body}>
             {body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
