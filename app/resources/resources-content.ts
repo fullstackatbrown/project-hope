@@ -22,7 +22,9 @@ export type Resource = {
 
 const OUTREACH_AUDIENCE = 'Resources for Outreach Workers/Unhoused People';
 
-export const resources: readonly Resource[] = [
+// Starting content, copied into Sanity by `npm run cms:seed`. Once the CMS is live,
+// edit it at /studio instead.
+export const defaultResources: readonly Resource[] = [
   {
     slug: 'street-sheet-english',
     category: 'Resources for Unhoused People',

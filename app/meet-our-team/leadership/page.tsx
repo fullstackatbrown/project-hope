@@ -3,15 +3,14 @@ import Image from 'next/image';
 
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { leaders, teams, type Leader } from '../team-content';
+import { getTeamContent } from '@/sanity/content';
+import type { Leader, TeamEntry, TeamGroup } from '../team-content';
 import styles from './leadership.module.css';
 
 export const metadata: Metadata = {
   title: 'Leadership | HOPE at Brown',
   description: 'Meet the student leaders of HOPE at Brown and learn what each team does.',
 };
-
-type TeamWithGroup = (typeof teams)[number];
 
 function LeaderCard({ leader }: { leader: Leader }) {
   return (
@@ -31,9 +30,9 @@ function LeaderCard({ leader }: { leader: Leader }) {
   );
 }
 
-function TeamSection({ team }: { team: TeamWithGroup }) {
+function TeamSection({ team, groupId }: { team: TeamEntry; groupId: TeamGroup['id'] }) {
   return (
-    <section id={team.id} className={styles.team} data-group={team.groupId}>
+    <section id={team.id} className={styles.team} data-group={groupId}>
       <div className={styles.teamText}>
         <h2 className="section-heading"><span><span>{team.title} Team</span></span></h2>
         <p className="body-text">{team.description}</p>
@@ -42,16 +41,20 @@ function TeamSection({ team }: { team: TeamWithGroup }) {
         <div className={styles.teamPhoto}>
           {team.photo && <Image src={team.photo} alt={team.photoAlt ?? ''} fill sizes="(max-width: 64rem) 100vw, 57vw" />}
         </div>
-        <figcaption>
-          Team {team.leads.length === 1 ? 'Lead' : 'Leads'}:<br />
-          {team.leads.join(', ')}
-        </figcaption>
+        {team.leads.length > 0 && (
+          <figcaption>
+            Team {team.leads.length === 1 ? 'Lead' : 'Leads'}:<br />
+            {team.leads.join(', ')}
+          </figcaption>
+        )}
       </figure>
     </section>
   );
 }
 
-export default function LeadershipPage() {
+export default async function LeadershipPage() {
+  const { leaders, teamGroups } = await getTeamContent();
+
   return (
     <>
       <Header />
@@ -62,7 +65,9 @@ export default function LeadershipPage() {
             {leaders.map((leader, index) => <LeaderCard key={index} leader={leader} />)}
           </ul>
         </div>
-        {teams.map((team) => <TeamSection key={team.id} team={team} />)}
+        {teamGroups.map((group) =>
+          group.teams.map((team) => <TeamSection key={team.id} team={team} groupId={group.id} />),
+        )}
       </main>
       <div className={styles.footer}>
         <Footer />

@@ -4,14 +4,8 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ButtonLink from '@/components/ButtonLink';
-import {
-  DONATE_URL,
-  FUND_INFO_URL,
-  INSTAGRAM_URL,
-  JOIN_FORM_URL,
-  SLACK_URL,
-  YOUTUBE_URL,
-} from '../constants';
+import { getJoinContent, getSiteSettings } from '@/sanity/content';
+import type { SiteSettings } from '@/sanity/default-content';
 import styles from './join.module.css';
 import instagramIcon from '../../public/icons/instagram.svg'
 import slackIcon from '../../public/icons/slack.svg'
@@ -22,11 +16,24 @@ export const metadata: Metadata = {
   description: 'Get involved with HOPE at Brown: contact us, come to an event, join the mailing list or donate.',
 };
 
-const socialLinks = [
-  { name: 'Instagram', handle: '@hopeatbrown', url: INSTAGRAM_URL, icon: instagramIcon },
-  { name: 'YouTube', handle: '@RIHomelessAdvocacyProject', url: YOUTUBE_URL, icon: youtubeIcon },
-  { name: 'Slack', handle: 'Join our Slack', url: SLACK_URL, icon: slackIcon },
-];
+// 'https://www.instagram.com/hopeatbrown/' becomes 'hopeatbrown'
+function getHandle(profileUrl: string) {
+  return new URL(profileUrl).pathname.split('/')[1] ?? '';
+}
+
+function getSocialLinks({ instagramUrl, youtubeUrl, slackUrl }: SiteSettings) {
+  const links = [];
+  if (instagramUrl) {
+    const handle = getHandle(instagramUrl);
+    links.push({ name: 'Instagram', label: handle ? `@${handle}` : 'Our Instagram', url: instagramUrl, icon: instagramIcon });
+  }
+  if (youtubeUrl) {
+    const handle = getHandle(youtubeUrl);
+    links.push({ name: 'YouTube', label: handle.startsWith('@') ? handle : 'Our YouTube', url: youtubeUrl, icon: youtubeIcon });
+  }
+  if (slackUrl) links.push({ name: 'Slack', label: 'Join our Slack', url: slackUrl, icon: slackIcon });
+  return links;
+}
 
 // Google Forms only allows itself to be framed with this parameter
 function getEmbedUrl(formUrl: string) {
@@ -35,7 +42,10 @@ function getEmbedUrl(formUrl: string) {
   return url.href;
 }
 
-export default function JoinPage() {
+export default async function JoinPage() {
+  const [join, settings] = await Promise.all([getJoinContent(), getSiteSettings()]);
+  const socialLinks = getSocialLinks(settings);
+
   return (
     <>
       <Header currentPath="/join" />
@@ -43,21 +53,18 @@ export default function JoinPage() {
         <h1 className="page-title">Join Us</h1>
         <div className={styles.columns}>
           <section id="contact-form" className={styles.form} aria-label="Contact form">
-            <p className="body-text">
-              Interested in our work and want to get involved? Fill out the contact form and one of our
-              board members will reach out to you!
-            </p>
-            {JOIN_FORM_URL ? (
-              <iframe src={getEmbedUrl(JOIN_FORM_URL)} title="HOPE contact form" />
+            <p className="body-text">{join.formText}</p>
+            {join.formUrl ? (
+              <iframe src={getEmbedUrl(join.formUrl)} title="HOPE contact form" />
             ) : (
               <div className={styles.formPlaceholder}>
                 <p className="body-text">Our contact form is coming soon.</p>
               </div>
             )}
             <div className={styles.formButtons}>
-              <ButtonLink href={JOIN_FORM_URL}>Open form in new tab</ButtonLink>
+              <ButtonLink href={join.formUrl}>Open form in new tab</ButtonLink>
               {/* An embedded form has its own submit button, which this page can't press */}
-              {!JOIN_FORM_URL && (
+              {!join.formUrl && (
                 <button type="button" className="button button-filled" disabled>Submit</button>
               )}
             </div>
@@ -65,37 +72,33 @@ export default function JoinPage() {
 
           <div className={styles.side}>
             <section>
-              <p className="body-text">
-                Join events and meet with our members to learn more about what we do and our current
-                opportunities to get involved.
-              </p>
+              <p className="body-text">{join.eventsText}</p>
               <ButtonLink href="/#events">Events Calendar</ButtonLink>
             </section>
             <section>
-              <p className="body-text">Join our mailing list to stay up to date!</p>
+              <p className="body-text">{join.mailingListText}</p>
               <ButtonLink href="/#newsletter">Mailing List Form</ButtonLink>
             </section>
             <section>
-              <p className="body-text">
-                Donate to our [enter fund name] fund. This fund is used to support the RI community with
-                housing, grocery, and other needs.
-              </p>
-              <ButtonLink href={FUND_INFO_URL}>Learn more about the fund</ButtonLink>
-              <ButtonLink href={DONATE_URL}>Donate</ButtonLink>
+              <p className="body-text">{join.donateText}</p>
+              <ButtonLink href={join.fundInfoUrl}>Learn more about the fund</ButtonLink>
+              <ButtonLink href={join.donateUrl}>Donate</ButtonLink>
             </section>
-            <section className={styles.social}>
-              <h2 className="section-heading">Follow Us</h2>
-              <ul>
-                {socialLinks.map(({ name, handle, url, icon }) => (
-                  <li key={name}>
-                    <ButtonLink href={url} className={styles.socialLink}>
-                      <Image src={icon} alt={name} />
-                      {handle}
-                    </ButtonLink>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {socialLinks.length > 0 && (
+              <section className={styles.social}>
+                <h2 className="section-heading">Follow Us</h2>
+                <ul>
+                  {socialLinks.map(({ name, label, url, icon }) => (
+                    <li key={name}>
+                      <ButtonLink href={url} className={styles.socialLink}>
+                        <Image src={icon} alt={name} />
+                        {label}
+                      </ButtonLink>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
         </div>
       </main>
