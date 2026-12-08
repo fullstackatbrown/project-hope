@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from "@/components/Header";
@@ -14,6 +15,9 @@ import chevronIcon from '../public/icons/chevron.svg'
 // Rebuild at most once an hour so new calendar events show up without a deploy
 export const revalidate = 3600;
 
+const mission =
+  'We aim to serve the community in Providence and Rhode Island and address the structural issues surrounding homelessness and poverty. Through direct outreach, advocacy, service and education, we are committed to fighting towards a society in which no citizen experiences the hardships of hunger, homelessness, and poverty.';
+
 // The text for each topic comes from the matching team in team-content.ts
 const missionTopics = [
   { title: 'Outreach', teamId: 'outreach' },
@@ -22,6 +26,8 @@ const missionTopics = [
 ];
 
 export default function Home() {
+  const missionWords = mission.split(' ');
+
   return (
     <>
       <Header currentPath="/" overlay />
@@ -41,16 +47,15 @@ export default function Home() {
         </section>
 
         <section className="home-mission">
-          <h2 className="section-heading highlight-heading">Our Mission</h2>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Our Mission</h2>
           <div>
-            <p className="lead-text">
-              We aim to serve the community in Providence and Rhode Island and
-              address the structural issues surrounding homelessness and poverty.
-              Through direct outreach, advocacy, service and education, we are
-              committed to fighting towards a society in which no citizen experiences
-              the hardships of hunger, homelessness, and poverty.
+            {/* One <span> per word, so that CSS can darken them in turn as the page scrolls */}
+            <p className="lead-text home-mission-text" style={{ '--words': missionWords.length } as CSSProperties}>
+              {missionWords.map((word, index) => (
+                <span key={index} style={{ '--i': index } as CSSProperties}>{word} </span>
+              ))}
             </p>
-            <div className="home-topics">
+            <div className="home-topics" data-reveal="stagger">
               {missionTopics.map(({ title, teamId }) => (
                 <details className="home-topic" key={teamId}>
                   <summary className="lead-text">
@@ -65,9 +70,9 @@ export default function Home() {
         </section>
 
         <section className="home-news" id="news">
-          <h2 className="section-heading highlight-heading">News &amp; Updates</h2>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">News &amp; Updates</h2>
           <div className="home-news-row">
-            <ul className="home-news-cards">
+            <ul className="home-news-cards" data-reveal="stagger">
               {news.slice(0, 3).map((item) => (
                 <li className="home-news-card" key={item.slug}>
                   <h3>{item.title}</h3>
@@ -82,15 +87,15 @@ export default function Home() {
         </section>
 
         <section className="home-support">
-          <h2 className="section-heading highlight-heading">Need Support?</h2>
-          <div>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Need Support?</h2>
+          <div data-reveal="rise">
             <p className="lead-text">Visit our resources page to find services and organizations available here in Rhode Island.</p>
             <ButtonLink href="/resources" className="button button-filled">Find Resources Here</ButtonLink>
           </div>
         </section>
 
         <section className="home-calendar" id="events">
-          <h2 className="section-heading highlight-heading">Events Calendar</h2>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Events Calendar</h2>
           <Calendar />
         </section>
       </main>

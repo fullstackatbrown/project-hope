@@ -1,3 +1,10 @@
+/* How far a house's roof lifts while it's hovered */
+@property --lift {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 .main {
   padding: 27px calc(var(--page-inset) - 20px) 95px;
 }
@@ -51,9 +58,9 @@
 .teamCard::before {
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: calc(var(--lift) * -1) 0 0;
   background: var(--house-color);
-  clip-path: polygon(0 var(--roof), 50% 0, 100% var(--roof), 100% 100%, 0 100%);
+  clip-path: polygon(0 calc(var(--roof) + var(--lift)), 50% 0, 100% calc(var(--roof) + var(--lift)), 100% 100%, 0 100%);
   content: '';
 }
 
@@ -66,7 +73,27 @@
   transform: translateX(-50%);
   border-radius: 42px 42px 0 0;
   background: var(--background);
+  transition: background-color 500ms var(--ease), box-shadow 500ms var(--ease);
   content: '';
+}
+
+.leadershipHouse,
+.teamCard {
+  transition: --lift 450ms var(--ease-out);
+}
+
+.leadershipHouse:is(:hover, :focus-within) {
+  --lift: 22px;
+}
+
+.teamCard:is(:hover, :focus-within) {
+  --lift: 12px;
+}
+
+/* Someone's home */
+.leadershipHouse:is(:hover, :focus-within)::after {
+  background: #f8d661;
+  box-shadow: 0 0 60px 6px rgb(248 214 97 / 55%);
 }
 
 .leadershipHouse h2,
@@ -92,6 +119,7 @@
   padding: 5px 10px;
   border: 1px solid currentColor;
   line-height: 22px;
+  transition: background-color 300ms var(--ease);
 }
 
 .leadershipLink > span {
@@ -182,11 +210,44 @@
   position: absolute;
   top: 36px;
   right: 20px;
-  transition: transform 150ms;
+  transition: transform 450ms var(--ease-out);
 }
 
-.teamCard:hover .teamLink > img {
-  transform: scale(1.15);
+.teamCard:is(:hover, :focus-within) .teamLink > img {
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* The houses move in when the page loads, and the outline draws around Leadership */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .leadershipHouse,
+  .teamCard {
+    animation: move-in 900ms var(--ease-out) backwards;
+  }
+
+  .teamCard:nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .teamCard:nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  .teamCard:nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .leadership::before {
+    animation: outline 1100ms var(--ease) backwards;
+  }
+}
+
+@keyframes move-in {
+  from { transform: translateY(40px); }
+}
+
+@keyframes outline {
+  from { clip-path: inset(0 50% 100%); }
+  to { clip-path: inset(0); }
 }
 
 /* Three columns need about 1200px of width */

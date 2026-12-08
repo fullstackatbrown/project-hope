@@ -107,7 +107,7 @@ export default async function Calendar() {
 
   return (
     <div className="cal-layout">
-      <ul className="cal-upcoming" aria-label="Upcoming events">
+      <ul className="cal-upcoming" data-reveal="stagger" aria-label="Upcoming events">
         {events && upcoming.length === 0 && <li className="body-text">No upcoming events found.</li>}
         {upcoming.map((event) => {
           const date = new Date(`${event.firstDay}T00:00:00Z`);

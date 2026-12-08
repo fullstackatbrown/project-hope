@@ -56,14 +56,14 @@ export default function OurStoryPage() {
           </section>
 
           <div className={styles.principlesRow}>
-            <figure>
+            <figure data-reveal="rise">
               <Image src={foxPointImage} alt="Historic aerial view of a waterfront neighborhood in Providence" sizes="(max-width: 68rem) 90vw, 457px" />
               <figcaption className="body-text">
                 Since 1976, the average price for a single family home on Fox Point rose from $18,000 to
                 $174,000, while the average cost of a multi-family home jumped from $19,000 to $162,000
               </figcaption>
             </figure>
-            <section className={styles.card}>
+            <section className={styles.card} data-reveal="rise">
               <div className={styles.cardText}>
                 <h2 className="section-heading">Our Principles</h2>
                 <ul className="body-text">
@@ -78,9 +78,9 @@ export default function OurStoryPage() {
         </div>
 
         <section className={styles.stats}>
-          <h2 className="section-heading highlight-heading">Housing in Rhode Island</h2>
+          <h2 className="section-heading highlight-heading" data-reveal="wipe">Housing in Rhode Island</h2>
           <p className="lead-text">We have more people in need of housing than affordable housing units in the state.</p>
-          <ul>
+          <ul data-reveal="stagger">
             {housingStats.map(({ figure, text }) => (
               <li key={figure}>
                 <strong>{figure}</strong>
@@ -92,11 +92,11 @@ export default function OurStoryPage() {
 
         <section className={styles.herald}>
           <div className={styles.heraldPhotos}>
-            <Image src={marchImage} alt="Students marching behind a large painted protest banner" sizes="(max-width: 68rem) 90vw, 502px" />
-            <Image src={gatheringImage} alt="HOPE members sharing food around a picnic table" sizes="(max-width: 68rem) 90vw, 502px" />
+            <Image src={marchImage} data-reveal="roof" alt="Students marching behind a large painted protest banner" sizes="(max-width: 68rem) 90vw, 502px" />
+            <Image src={gatheringImage} data-reveal="roof" alt="HOPE members sharing food around a picnic table" sizes="(max-width: 68rem) 90vw, 502px" />
           </div>
           <div>
-            <h2 className="section-heading highlight-heading">HOPE in Brown Daily Herald</h2>
+            <h2 className="section-heading highlight-heading" data-reveal="wipe">HOPE in Brown Daily Herald</h2>
             <p className={`lead-text ${styles.heraldIntro}`}>{heraldIntro}</p>
             <ol className={styles.articles}>
               {heraldArticles.map((article, index) => (

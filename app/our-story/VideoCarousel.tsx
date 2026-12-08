@@ -26,6 +26,7 @@ export default function VideoCarousel() {
             key={video.youtubeId}
             src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
             title={video.title}
+            loading="lazy"
             allow="encrypted-media; picture-in-picture"
             allowFullScreen
           />

@@ -45,7 +45,9 @@
   padding-top: 24px;
 }
 
+/* On hover, the tag slides out from the portrait a little */
 .leaderInfo h2 {
+  transition: translate 500ms var(--ease-out);
   width: fit-content;
   min-width: min(379px, 100%);
   padding: 6px 12px;
@@ -54,6 +56,10 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 48px;
+}
+
+.leader:hover h2 {
+  translate: 12px 0;
 }
 
 .leaderText {

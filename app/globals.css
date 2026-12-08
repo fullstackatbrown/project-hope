@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Onest";
-  src: url("/onest-variable-font.ttf") format("truetype-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* Colors, type and spacing from the HOPE Design file in Figma */
 :root {
   --background: #ffffff;
@@ -21,6 +13,9 @@
   --tan: #ECA86D;
   --placeholder: #D9D9D9;
 
+  --ease: cubic-bezier(0.42, 0, 0.32, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
   --gutter: clamp(1.25rem, 7.2222vw, 6.5rem);
   /* Side padding for full-width sections. Keeps content 1232px wide and centered. */
   --page-inset: max(var(--gutter), calc((100% - 1232px) / 2));
@@ -33,7 +28,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Onest", sans-serif;
+  font-family: var(--font-onest), sans-serif;
   margin: 0;
   padding: 0;
 }
@@ -79,6 +74,9 @@ body {
 }
 
 .button {
+  --fill: var(--light-blue-50);
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -94,17 +92,28 @@ body {
   cursor: pointer;
 }
 
-.button:hover {
-  background: var(--light-blue-50);
-}
-
 .button-filled {
+  --fill: var(--mid-blue);
   background: var(--dark-blue);
   color: #ffffff;
 }
 
-.button-filled:hover {
-  background: var(--mid-blue);
+/* The hover colour sweeps in from the left and leaves to the right */
+.button::before,
+.header-button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--fill);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 420ms var(--ease);
+  content: '';
+}
+
+:is(.button, .header-button):is(a, button):not(:disabled):is(:hover, :focus-visible)::before {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
 }
 
 [aria-disabled="true"],
@@ -136,6 +145,12 @@ button:disabled {
   flex-shrink: 0;
   width: 58px;
   height: 58px;
+  transition: rotate 500ms var(--ease-out), scale 500ms var(--ease-out);
+}
+
+.site-logo:hover {
+  rotate: -5deg;
+  scale: 1.08;
 }
 
 .nav-list {
@@ -150,13 +165,35 @@ button:disabled {
   white-space: nowrap;
 }
 
-.header-link:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+/* An underline that draws in from the left on hover and leaves to the right */
+.header-link,
+.site-footer-links a {
+  position: relative;
+}
+
+.header-link:not(.header-button)::after,
+.site-footer-links a::after {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 400ms var(--ease);
+  content: '';
+}
+
+.header-link:is(:hover, :focus-visible)::after,
+.site-footer-links a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
 }
 
 .header-button {
+  --fill: var(--mid-blue);
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -200,6 +237,10 @@ button:disabled {
 
   .header-link {
     padding-block: 8px;
+  }
+
+  .header-link:not(.header-button)::after {
+    bottom: 4px;
   }
 
   .header-button {
@@ -253,10 +294,6 @@ button:disabled {
   height: 23px;
 }
 
-.site-footer-links a:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 64rem) {
   .site-footer {
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -304,7 +341,7 @@ button:disabled {
 
 .home-hero-crowd {
   height: 950px;
-  background: url('/crowd.png') bottom / 100% 100% no-repeat;
+  background: url('/crowd.webp') bottom / 100% 100% no-repeat;
   opacity: 0.4;
   mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0.5) 95%, transparent);
 }
@@ -465,12 +502,29 @@ button:disabled {
 }
 
 .home-news-card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 16px;
   min-height: 380px;
   padding: 20px;
   border: 1.5px solid var(--dark-blue);
+}
+
+/* On hover, colour rises from the bottom with a roof on top */
+.home-news-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--light-blue);
+  clip-path: polygon(0 calc(100% + 60px), 50% 100%, 100% calc(100% + 60px), 100% 100%, 0 100%);
+  transition: clip-path 600ms var(--ease);
+  content: '';
+}
+
+.home-news-card:is(:hover, :focus-within)::before {
+  clip-path: polygon(0 0, 50% -60px, 100% 0, 100% 100%, 0 100%);
 }
 
 .home-news-card h3 {
@@ -533,7 +587,16 @@ button:disabled {
 
 .home-newsletter-input button {
   flex: 0 0 auto;
+  overflow: hidden;
   cursor: pointer;
+}
+
+.home-newsletter-input button img {
+  transition: translate 400ms var(--ease-out);
+}
+
+.home-newsletter-input button:is(:hover, :focus-visible) img {
+  translate: 5px 0;
 }
 
 .home-newsletter :is(input, button):focus-visible {
@@ -569,6 +632,15 @@ button:disabled {
   display: flex;
   gap: 15px;
   min-height: 70px;
+  transition: translate 400ms var(--ease-out);
+}
+
+.cal-event:hover {
+  translate: 8px 0;
+}
+
+.cal-event:hover .cal-date-month {
+  background: var(--light-yellow);
 }
 
 .cal-date-box {
@@ -589,6 +661,7 @@ button:disabled {
   font-size: 16px;
   line-height: 31px;
   text-transform: uppercase;
+  transition: background-color 300ms var(--ease);
 }
 
 .cal-date-day {
@@ -692,6 +765,14 @@ button:disabled {
   vertical-align: top;
 }
 
+.cal-grid td {
+  transition: background-color 300ms var(--ease);
+}
+
+.cal-grid td:hover {
+  background: var(--light-yellow-50);
+}
+
 .cal-grid td.cal-cell-today {
   background: var(--light-blue);
 }
@@ -717,6 +798,12 @@ button:disabled {
   color: #ffffff;
   font-size: 12px;
   font-weight: 500;
+  transition: background-color 300ms var(--ease), translate 300ms var(--ease-out);
+}
+
+.cal-chip:is(:hover, :focus-visible) {
+  background: var(--dark-blue);
+  translate: 0 -2px;
 }
 
 .cal-chip::before {
@@ -888,4 +975,144 @@ button:disabled {
     height: 1px;
     clip-path: inset(50%);
   }
+}
+
+/* Motion
+   Nothing here changes how a page looks at rest: these are entrances, and effects
+   tied to the scrollbar. People who ask for reduced motion get none of them.
+   RevealObserver.tsx sets data-reveal-state on the elements marked data-reveal. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide with opacity only. The observer wouldn't see an element that's clipped away. */
+  [data-reveal]:not([data-reveal="stagger"])[data-reveal-state="waiting"],
+  [data-reveal="stagger"][data-reveal-state="waiting"] > * {
+    opacity: 0;
+  }
+
+  [data-reveal="rise"][data-reveal-state="shown"],
+  [data-reveal="stagger"][data-reveal-state="shown"] > * {
+    animation: rise 900ms var(--ease-out) backwards;
+  }
+
+  [data-reveal="stagger"] > :nth-child(2) { animation-delay: 90ms !important; }
+  [data-reveal="stagger"] > :nth-child(3) { animation-delay: 180ms !important; }
+  [data-reveal="stagger"] > :nth-child(n + 4) { animation-delay: 270ms !important; }
+
+  /* Photos appear from the bottom up, behind the shape of a roof */
+  [data-reveal="roof"][data-reveal-state="shown"] {
+    animation: raise-roof 1200ms var(--ease) backwards;
+  }
+
+  /* A dark block crosses the heading and leaves the highlighted text behind it */
+  [data-reveal="wipe"] {
+    position: relative;
+  }
+
+  [data-reveal="wipe"][data-reveal-state="shown"] {
+    animation: wipe-in 450ms var(--ease) backwards;
+  }
+
+  [data-reveal="wipe"][data-reveal-state="shown"]::after {
+    position: absolute;
+    inset: 0;
+    background: var(--mid-blue);
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+    animation: wipe-out 500ms var(--ease) 450ms backwards;
+    content: '';
+  }
+
+  /* Home hero. These load on screen, so the text and photo are never hidden:
+     the highlighter sweeps in behind the title and the photo settles into place. */
+  .home-hero-text h1 {
+    background: linear-gradient(var(--light-yellow), var(--light-yellow)) 0 0 / 100% 100% no-repeat;
+    animation: sweep 700ms var(--ease) 150ms backwards;
+  }
+
+  .home-hero-image {
+    animation: settle 1000ms var(--ease-out) backwards;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    /* How far down the page you are */
+    body::before {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, var(--tan), var(--mid-blue));
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+      content: '';
+    }
+
+    /* Each word of the mission darkens as it's reached */
+    .home-mission-text {
+      view-timeline: --mission block;
+    }
+
+    .home-mission-text span {
+      animation: ink linear both;
+      animation-timeline: --mission;
+      /* Starts as the text enters and ends with it around the middle of the screen */
+      animation-range:
+        cover calc(14% + 42% * var(--i) / var(--words))
+        cover calc(20% + 42% * var(--i) / var(--words));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+}
+
+@keyframes raise-roof {
+  from { clip-path: polygon(0 130%, 50% 100%, 100% 130%, 100% 130%, 0 130%); }
+  to { clip-path: polygon(0 0%, 50% -30%, 100% 0%, 100% 130%, 0 130%); }
+}
+
+@keyframes wipe-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes wipe-out {
+  from { transform: scaleX(1); }
+}
+
+@keyframes sweep {
+  from { background-size: 0 100%; }
+}
+
+@keyframes settle {
+  from { transform: translateY(48px); }
+}
+
+@keyframes progress {
+  to { transform: scaleX(1); }
+}
+
+/* The starting colour still has enough contrast (4.7:1) to read at this size */
+@keyframes ink {
+  from { color: #5c70b0; }
 }
