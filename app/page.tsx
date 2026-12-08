@@ -5,23 +5,19 @@ import Footer from "@/components/Footer";
 import ButtonLink from '@/components/ButtonLink';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import Calendar from "@/components/Calendar";
-import { teams } from './meet-our-team/team-content';
-import { news } from './news/news-content';
+import { getHomeContent, getNews, getTeamContent } from '@/sanity/content';
+import { formatDate } from './format-date';
 
-import teamImage from '../public/hope-team.jpg'
 import chevronIcon from '../public/icons/chevron.svg'
 
-// Rebuild at most once an hour so new calendar events show up without a deploy
+// Rebuild regularly so new calendar events show up without a deploy. Pages that load
+// content from Sanity already do this more often, so this is for when it isn't set up.
 export const revalidate = 3600;
 
-// The text for each topic comes from the matching team in team-content.ts
-const missionTopics = [
-  { title: 'Outreach', teamId: 'outreach' },
-  { title: 'Vital Documents Gathering', teamId: 'vdg' },
-  { title: 'Advocacy', teamId: 'advocacy' },
-];
+export default async function Home() {
+  const [home, news, { teamGroups }] = await Promise.all([getHomeContent(), getNews(), getTeamContent()]);
+  const missionTopics = teamGroups.flatMap(({ teams }) => teams).filter(({ homeTopic }) => homeTopic);
 
-export default function Home() {
   return (
     <>
       <Header currentPath="/" overlay />
@@ -31,33 +27,29 @@ export default function Home() {
           <div className="home-hero-yellow" />
           <div className="home-hero-blue" />
           <div className="home-hero-text">
-            <h1>HOPE at Brown</h1>
-            <p className="lead-text">Housing Opportunities for People Everywhere (HOPE) is a student-run organization at Brown University working to fight for housing justice in Providence and Rhode Island.</p>
+            <h1>{home.heroTitle}</h1>
+            <p className="lead-text">{home.heroText}</p>
             <ButtonLink href="/our-story" className="button button-filled">Learn More About Us</ButtonLink>
           </div>
           <div className="home-hero-image">
-            <Image src={teamImage} alt="HOPE members standing together at the front of a classroom" fill sizes="(max-width: 75rem) 90vw, 65vw" priority />
+            {home.heroPhoto && (
+              <Image src={home.heroPhoto} alt={home.heroPhotoAlt ?? ''} fill sizes="(max-width: 75rem) 90vw, 65vw" priority />
+            )}
           </div>
         </section>
 
         <section className="home-mission">
           <h2 className="section-heading highlight-heading">Our Mission</h2>
           <div>
-            <p className="lead-text">
-              We aim to serve the community in Providence and Rhode Island and
-              address the structural issues surrounding homelessness and poverty.
-              Through direct outreach, advocacy, service and education, we are
-              committed to fighting towards a society in which no citizen experiences
-              the hardships of hunger, homelessness, and poverty.
-            </p>
+            <p className="lead-text">{home.mission}</p>
             <div className="home-topics">
-              {missionTopics.map(({ title, teamId }) => (
-                <details className="home-topic" key={teamId}>
+              {missionTopics.map(({ id, homeTopic, description }) => (
+                <details className="home-topic" key={id}>
                   <summary className="lead-text">
-                    {title}
+                    {homeTopic}
                     <Image src={chevronIcon} alt="" />
                   </summary>
-                  <p className="body-text">{teams.find(({ id }) => id === teamId)?.description}</p>
+                  <p className="body-text">{description}</p>
                 </details>
               ))}
             </div>
@@ -68,10 +60,11 @@ export default function Home() {
           <h2 className="section-heading highlight-heading">News &amp; Updates</h2>
           <div className="home-news-row">
             <ul className="home-news-cards">
+              {news.length === 0 && <li className="body-text">No news yet. Check back soon!</li>}
               {news.slice(0, 3).map((item) => (
                 <li className="home-news-card" key={item.slug}>
                   <h3>{item.title}</h3>
-                  <time>{item.date}</time>
+                  {item.date && <time dateTime={item.date}>{formatDate(item.date)}</time>}
                   <p className="body-text">{item.summary}</p>
                   <Link href={`/news/${item.slug}`} aria-label={`Read more: ${item.title}`}>Read More</Link>
                 </li>
@@ -84,7 +77,7 @@ export default function Home() {
         <section className="home-support">
           <h2 className="section-heading highlight-heading">Need Support?</h2>
           <div>
-            <p className="lead-text">Visit our resources page to find services and organizations available here in Rhode Island.</p>
+            <p className="lead-text">{home.supportText}</p>
             <ButtonLink href="/resources" className="button button-filled">Find Resources Here</ButtonLink>
           </div>
         </section>

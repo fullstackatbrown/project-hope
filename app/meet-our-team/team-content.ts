@@ -21,9 +21,11 @@ export type TeamEntry = {
   photoAlt?: string;
   // The team's coordinators and leads, listed under the photo
   leads: readonly string[];
+  // Lists the team under Our Mission on the home page, using this name
+  homeTopic?: string;
 };
 
-type TeamGroup = {
+export type TeamGroup = {
   id: 'behind-the-scenes' | 'in-the-community';
   title: string;
   teams: readonly TeamEntry[];
@@ -37,15 +39,20 @@ export type Leader = {
   photo?: StaticImageData;
 };
 
-export const leadership = {
-  title: 'Leadership',
-  summary:
-    'HOPE is powered by a team of student leaders who bring our mission into action, both within Brown and throughout the Providence community. Our seven teams work together to keep the organization running, build meaningful community relationships, and advance housing justice.',
+export type TeamContent = {
+  leadershipSummary: string;
+  leaders: readonly Leader[];
+  teamGroups: readonly TeamGroup[];
 };
+
+// Starting content, copied into Sanity by `npm run cms:seed`. Once the CMS is live,
+// edit it at /studio instead.
+const leadershipSummary =
+  'HOPE is powered by a team of student leaders who bring our mission into action, both within Brown and throughout the Providence community. Our seven teams work together to keep the organization running, build meaningful community relationships, and advance housing justice.';
 
 // Leadership coordinators from HOPE's Fall 2026 leadership chart. To add a photo,
 // import it from /public and set it as photo. Bios are still needed from HOPE.
-export const leaders: readonly Leader[] = [
+const leaders: readonly Leader[] = [
   { name: 'Dayoung Yu', position: 'Leadership Coordinator, Outreach' },
   { name: 'Kavita Doobay', position: 'Leadership Coordinator, Outreach' },
   { name: 'Tenzin Nelung', position: 'Leadership Coordinator, Finance', email: 'tenzin_nelung@brown.edu' },
@@ -57,7 +64,7 @@ export const leaders: readonly Leader[] = [
 // Move entries within these arrays to change their order on both team pages.
 // Descriptions are adapted from HOPE's Fall 2026 info session and “Intro to HOPE”,
 // except Communications, which is still a draft for HOPE to review.
-export const teamGroups: readonly TeamGroup[] = [
+const teamGroups: readonly TeamGroup[] = [
   {
     id: 'behind-the-scenes',
     title: 'Teams Behind the Scenes',
@@ -105,6 +112,7 @@ export const teamGroups: readonly TeamGroup[] = [
         photo: outreachPhoto,
         photoAlt: 'Three students packing bags in the HOPE supply room',
         leads: ['Angel Lopez', 'Novia Jiang'],
+        homeTopic: 'Outreach',
       },
       {
         id: 'city-meal-sites',
@@ -123,6 +131,7 @@ export const teamGroups: readonly TeamGroup[] = [
         photo: vdgPhoto,
         photoAlt: 'The front of Mathewson Street Church in Providence',
         leads: ['Kenneth Kalu'],
+        homeTopic: 'Vital Documents Gathering',
       },
       {
         id: 'advocacy',
@@ -133,11 +142,10 @@ export const teamGroups: readonly TeamGroup[] = [
         photo: advocacyPhoto,
         photoAlt: 'Tents on a lawn at a protest, one with a sign reading “Housing is a human right”',
         leads: ['Raamina Chowdhury', 'Matthew Mackay', 'Ayla Kattler', 'Rachel Xu'],
+        homeTopic: 'Advocacy',
       },
     ],
   },
 ];
 
-export const teams = teamGroups.flatMap((group) =>
-  group.teams.map((team) => ({ ...team, groupId: group.id })),
-);
+export const defaultTeamContent: TeamContent = { leadershipSummary, leaders, teamGroups };
