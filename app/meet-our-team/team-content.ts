@@ -11,12 +11,12 @@ import suppliesPhoto from '../../public/team-supplies.jpg'
 import vdgPhoto from '../../public/team-vdg.jpg'
 
 export type TeamEntry = {
-  // Also the address of the team's section: /meet-our-team/leadership#<id>
+  // Also the address of the team's section: /meet-our-team#<id>
   id: string;
   title: string;
-  // Short text on the Meet Our Team card
+  // Short text on the team's house
   summary: string;
-  // Longer text on the leadership page
+  // Longer text in the team's section
   description: string;
   photo?: StaticImageData;
   // Describes the photo for people who can't see it
@@ -63,7 +63,7 @@ const leaders: readonly Leader[] = [
   { name: 'Bennett Lacerte', position: 'Leadership Coordinator, VDG' },
 ];
 
-// Move entries within these arrays to change their order on both team pages.
+// Move entries within these arrays to change their order on the page.
 // Descriptions are adapted from HOPE's Fall 2026 info session and “Intro to HOPE”,
 // except Communications, which is still a draft for HOPE to review.
 const teamGroups: readonly TeamGroup[] = [
@@ -125,7 +125,7 @@ const teamGroups: readonly TeamGroup[] = [
         description:
           'City Meal Sites volunteers prepare and distribute food at community meal sites, including Mathewson Street Church. The team partners with local restaurants and food insecurity organizations to address food insecurity in Providence, and builds trust with community members along the way.',
         photo: cityMealSitesPhoto,
-        photoAlt: 'City Meal Sites flyer with a large bowl of soup',
+        photoAlt: 'Two smiling people behind a table of baked goods on a campus green',
         leads: ['Petros Engelhardt', 'Virginia He'],
       },
       {

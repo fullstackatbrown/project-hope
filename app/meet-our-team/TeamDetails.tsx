@@ -1,16 +1,7 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import { getTeamContent } from '@/sanity/content';
-import type { Leader, TeamEntry, TeamGroup } from '../team-content';
-import styles from './leadership.module.css';
-
-export const metadata: Metadata = {
-  title: 'Leadership | HOPE at Brown',
-  description: 'Meet the student leaders of HOPE at Brown and learn what each team does.',
-};
+import type { Leader, TeamContent, TeamEntry, TeamGroup } from './team-content';
+import styles from './details.module.css';
 
 function LeaderCard({ leader }: { leader: Leader }) {
   return (
@@ -19,9 +10,9 @@ function LeaderCard({ leader }: { leader: Leader }) {
         {leader.photo && <Image src={leader.photo} alt="" fill sizes="265px" />}
       </div>
       <div className={styles.leaderInfo}>
-        <h2>{leader.name}</h2>
+        <h3>{leader.name}</h3>
         <div className={styles.leaderText}>
-          <h3>{leader.position}</h3>
+          <h4>{leader.position}</h4>
           {leader.bio && <p>{leader.bio}</p>}
           {leader.email && <a href={`mailto:${leader.email}`}>{leader.email}</a>}
         </div>
@@ -52,25 +43,21 @@ function TeamSection({ team, groupId }: { team: TeamEntry; groupId: TeamGroup['i
   );
 }
 
-export default async function LeadershipPage() {
-  const { leaders, teamGroups } = await getTeamContent();
-
+// The leaders and a section for each team, which the houses above link to
+export default function TeamDetails({ leaders, teamGroups }: Pick<TeamContent, 'leaders' | 'teamGroups'>) {
   return (
     <>
-      <Header />
-      <main>
-        <div className={styles.leaders}>
-          <h1 className="page-title">Leadership</h1>
-          <ul>
-            {leaders.map((leader, index) => <LeaderCard key={index} leader={leader} />)}
-          </ul>
-        </div>
+      <div id="leadership" className={styles.leaders}>
+        <h2 className="page-title">Leadership</h2>
+        <ul>
+          {leaders.map((leader, index) => <LeaderCard key={index} leader={leader} />)}
+        </ul>
+      </div>
+      {/* The sections alternate sides, so keep them in an element of their own */}
+      <div>
         {teamGroups.map((group) =>
           group.teams.map((team) => <TeamSection key={team.id} team={team} groupId={group.id} />),
         )}
-      </main>
-      <div className={styles.footer}>
-        <Footer />
       </div>
     </>
   );

@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     // Put CSS in the page itself, so the first paint does not wait for another request
     inlineCss: true,
   },
+  // Leadership used to be its own page. Browsers keep the #team part of old links.
+  redirects: async () => [
+    { source: '/meet-our-team/leadership', destination: '/meet-our-team', permanent: true },
+  ],
   images: {
     // AVIF is noticeably smaller than WebP for the site's photos
     formats: ["image/avif", "image/webp"],
