@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { leadership, teamGroups } from './team-content';
+import { getTeamContent } from '@/sanity/content';
 import styles from './team.module.css';
 import plusDarkIcon from '../../public/icons/plus-dark.svg'
 import plusLightIcon from '../../public/icons/plus-light.svg'
@@ -14,7 +14,9 @@ export const metadata: Metadata = {
   description: 'Meet the student leaders and teams behind HOPE at Brown.',
 };
 
-export default function MeetOurTeamPage() {
+export default async function MeetOurTeamPage() {
+  const { leadershipSummary, teamGroups } = await getTeamContent();
+
   return (
     <>
       <Header currentPath="/meet-our-team" />
@@ -23,8 +25,8 @@ export default function MeetOurTeamPage() {
           <h1 className={`page-title ${styles.title}`}><span>Meet Our Team</span></h1>
           <section className={styles.leadership} aria-labelledby="leadership-title">
             <div className={styles.leadershipHouse}>
-              <h2 id="leadership-title">{leadership.title}</h2>
-              <p>{leadership.summary}</p>
+              <h2 id="leadership-title">Leadership</h2>
+              <p>{leadershipSummary}</p>
               <Link
                 href="/meet-our-team/leadership"
                 className={styles.leadershipLink}

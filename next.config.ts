@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF is noticeably smaller than WebP for the site's photos
     formats: ["image/avif", "image/webp"],
+    // Photos uploaded in the Studio
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' }],
   },
 };
 

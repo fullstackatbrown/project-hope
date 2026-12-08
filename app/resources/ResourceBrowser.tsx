@@ -4,7 +4,8 @@ import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 
-import { resourceCategories, resources, type Resource } from './resources-content';
+import { formatDate } from '../format-date';
+import { resourceCategories, type Resource } from './resources-content';
 import styles from './resources.module.css';
 import filterIcon from '../../public/icons/filter.svg'
 import searchIcon from '../../public/icons/search.svg'
@@ -70,12 +71,6 @@ function Dropdown<Option extends string>({ label, icon, options, selected, onSel
   );
 }
 
-// '2026-03-14' becomes '03/14/2026'
-function formatDate(date: string) {
-  const [year, month, day] = date.split('-');
-  return `${month}/${day}/${year}`;
-}
-
 function ResourceCard({ resource }: { resource: Resource }) {
   return (
     <li className={styles.card} data-category={resource.category}>
@@ -111,7 +106,7 @@ function sortResources(list: Resource[], order: SortOption | null) {
   });
 }
 
-export default function ResourceBrowser() {
+export default function ResourceBrowser({ resources }: { resources: readonly Resource[] }) {
   const [category, setCategory] = useState<FilterOption>('All');
   const [order, setOrder] = useState<SortOption | null>(null);
   const [searchQuery, setSearchQuery] = useState('');

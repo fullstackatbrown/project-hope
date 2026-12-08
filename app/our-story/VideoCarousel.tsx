@@ -3,11 +3,11 @@
 import Image from 'next/image';
 import { useState } from 'react';
 
-import { videos } from './story-content';
+import type { StoryVideo } from './story-content';
 import styles from './story.module.css';
 import arrowIcon from '../../public/icons/arrow-left-circle.svg'
 
-export default function VideoCarousel() {
+export default function VideoCarousel({ videos }: { videos: readonly StoryVideo[] }) {
   const [index, setIndex] = useState(0);
   const video = videos[index];
 

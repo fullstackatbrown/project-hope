@@ -7,13 +7,14 @@ import styles from './Article.module.css';
 type ArticleProps = {
   category: string;
   title: string;
-  date: string;
+  date?: string;
   body: readonly string[];
   photo?: StaticImageData;
+  photoAlt?: string;
 };
 
 // Full-page layout shared by news posts and resources hosted on this site
-export default function Article({ category, title, date, body, photo }: ArticleProps) {
+export default function Article({ category, title, date, body, photo, photoAlt = '' }: ArticleProps) {
   return (
     <>
       <Header />
@@ -22,10 +23,10 @@ export default function Article({ category, title, date, body, photo }: ArticleP
           <header className={styles.heading}>
             <p>{category}</p>
             <h1 className="page-title">{title}</h1>
-            <time>{date}</time>
+            {date && <time>{date}</time>}
           </header>
           <div className={styles.photo} data-reveal="roof">
-            {photo && <Image src={photo} alt="" fill sizes="(max-width: 64rem) 100vw, 814px" />}
+            {photo && <Image src={photo} alt={photoAlt} fill sizes="(max-width: 64rem) 100vw, 814px" />}
           </div>
           <div className={styles.body}>
             {body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}

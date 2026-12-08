@@ -168,15 +168,14 @@
   gap: 55px;
 }
 
-/* The source file is squashed, and looks right at this shape */
 .heraldPhotos img {
   width: 100%;
   aspect-ratio: 502 / 667;
+  object-fit: cover;
 }
 
 .heraldPhotos img:last-child {
   aspect-ratio: 502 / 540;
-  object-fit: cover;
 }
 
 .heraldIntro {

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 type ButtonLinkProps = {
-  href: string;
+  href?: string;
   children: ReactNode;
   className?: string;
 };
