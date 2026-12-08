@@ -5,7 +5,7 @@
   initial-value: 0px;
 }
 
-.main {
+.village {
   padding: 27px calc(var(--page-inset) - 20px) 95px;
 }
 
@@ -250,9 +250,14 @@
   to { clip-path: inset(0); }
 }
 
+/* Continue the last team's background behind the footer */
+.footer {
+  background: var(--light-yellow-50);
+}
+
 /* Three columns need about 1200px of width */
 @media (max-width: 75rem) {
-  .main {
+  .village {
     max-width: 51rem;
     margin-inline: auto;
     padding-inline: var(--gutter);

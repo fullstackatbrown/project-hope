@@ -40,14 +40,14 @@ const team = defineArrayMember({
     defineField({
       name: 'title',
       title: 'Name',
-      description: 'Without the word “Team”, which the Leadership page adds.',
+      description: 'Without the word “Team”, which the team’s section adds.',
       type: 'string',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'summary',
       title: 'Short summary',
-      description: 'Shown on the Meet Our Team page.',
+      description: 'Shown in the team’s house at the top of the page.',
       type: 'text',
       rows: 2,
       validation: (rule) => [
@@ -58,7 +58,7 @@ const team = defineArrayMember({
     defineField({
       name: 'description',
       title: 'Full description',
-      description: 'Shown on the Leadership page.',
+      description: 'Shown in the team’s section further down the page.',
       type: 'text',
       rows: 7,
       validation: (rule) => rule.required(),
@@ -98,7 +98,7 @@ function teamGroup(name: string, label: string) {
       defineField({
         name: 'teams',
         title: 'Teams',
-        description: 'Shown in this order on both team pages. Drag to reorder.',
+        description: 'Shown in this order in the houses and the sections below them. Drag to reorder.',
         type: 'array',
         of: [team],
       }),
@@ -108,7 +108,7 @@ function teamGroup(name: string, label: string) {
 
 export const teamPage = defineType({
   name: 'teamPage',
-  title: 'Meet Our Team & Leadership pages',
+  title: 'Meet Our Team page',
   type: 'document',
   groups: [
     { name: 'leadership', title: 'Leadership', default: true },
@@ -119,7 +119,7 @@ export const teamPage = defineType({
     defineField({
       name: 'leadershipSummary',
       title: 'Leadership introduction',
-      description: 'Shown in the large house on the Meet Our Team page.',
+      description: 'Shown in the large house at the top of the page.',
       type: 'text',
       rows: 5,
       group: 'leadership',
@@ -128,7 +128,7 @@ export const teamPage = defineType({
     defineField({
       name: 'leaders',
       title: 'Leaders',
-      description: 'Shown at the top of the Leadership page. Drag to reorder.',
+      description: 'Shown below the houses. Drag to reorder.',
       type: 'array',
       of: [leader],
       group: 'leadership',
@@ -136,5 +136,5 @@ export const teamPage = defineType({
     teamGroup('behindTheScenes', 'Left column (blue)'),
     teamGroup('inTheCommunity', 'Right column (yellow)'),
   ],
-  preview: { prepare: () => ({ title: 'Meet Our Team & Leadership pages' }) },
+  preview: { prepare: () => ({ title: 'Meet Our Team page' }) },
 });

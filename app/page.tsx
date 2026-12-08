@@ -73,7 +73,7 @@ export default async function Home() {
                 </div>
                 <span className="home-panel-icon" aria-hidden="true" />
                 <h3>
-                  <Link href={`/meet-our-team/leadership#${id}`}>{homeTopic}</Link>
+                  <Link href={`/meet-our-team#${id}`}>{homeTopic}</Link>
                 </h3>
                 <div className="home-panel-text">
                   <p className="body-text">{description}</p>

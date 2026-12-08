@@ -39,6 +39,11 @@
   object-fit: cover;
 }
 
+/* The people in this photo are close to its top edge, so only crop the bottom */
+.team[id="city-meal-sites"] .teamPhoto img {
+  object-position: 50% 0;
+}
+
 .leaderInfo {
   position: relative;
   grid-area: 1 / 2 / 2 / 4;
@@ -46,7 +51,7 @@
 }
 
 /* On hover, the tag slides out from the portrait a little */
-.leaderInfo h2 {
+.leaderInfo h3 {
   transition: translate 500ms var(--ease-out);
   width: fit-content;
   min-width: min(379px, 100%);
@@ -58,7 +63,7 @@
   line-height: 48px;
 }
 
-.leader:hover h2 {
+.leader:hover h3 {
   translate: 12px 0;
 }
 
@@ -72,7 +77,7 @@
   line-height: 22px;
 }
 
-.leaderText h3 {
+.leaderText h4 {
   font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -171,11 +176,6 @@
   padding: 0 20px 0 0;
 }
 
-/* Continue the last team's background behind the footer */
-.footer {
-  background: var(--light-yellow-50);
-}
-
 @media (max-width: 80rem) {
   .leaders > ul {
     grid-template-columns: minmax(0, 1fr);
@@ -235,7 +235,7 @@
     padding-top: 0;
   }
 
-  .leaderInfo h2 {
+  .leaderInfo h3 {
     min-width: 0;
     font-size: 1.75rem;
     line-height: 2.25rem;

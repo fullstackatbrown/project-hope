@@ -43,7 +43,7 @@ async function teamGroup(id: TeamGroup['id']) {
     title: group.title,
     teams: await Promise.all(
       group.teams.map(async ({ id: teamId, photo, photoAlt, ...team }) =>
-        // The key is also the address of the team's section on the Leadership page
+        // The key is also the address of the team's section on the Meet Our Team page
         listItem('team', teamId, { ...team, photo: await uploadPhoto(photo, photoAlt) }),
       ),
     ),
